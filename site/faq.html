@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions and answers | Bot Video Downloader</title>
+<meta name="claude:search" content="Answers about Bot Video Downloader: supported sites, YouTube and DRM, sound, subtitles, live streams, failed downloads and privacy.">
+<meta name="description" content="Answers about Bot Video Downloader: supported sites, YouTube and DRM, sound, subtitles, live streams, failed downloads and privacy.">
+<meta name="theme-color" content="#ff6b1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23ff6b1a'/%3E%3Cpath d='M12 30 14 9l14 10h8L50 9l2 21c2 16-6 25-20 25S10 46 12 30Z' fill='%23fff'/%3E%3Crect x='15' y='24' width='34' height='24' rx='11' fill='%23120c14'/%3E%3Crect x='22' y='31' width='5' height='8' rx='2.5' fill='%23ffc46b'/%3E%3Crect x='37' y='31' width='5' height='8' rx='2.5' fill='%23ffc46b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Bot Video Downloader","applicationCategory":"BrowserApplication","operatingSystem":"Chrome","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://chromewebstore.google.com/detail/nibkammgffehkmeicmoacioimoddidpa"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="bubble" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="brand" href="index.html"><svg viewBox="0 0 64 60" aria-hidden="true"><path d="M8 28 10 3l16 11h12L54 3l2 25c2 19-8 29-24 29S6 47 8 28Z" fill="#fff"/><rect x="12" y="21" width="40" height="28" rx="13" fill="#120c14"/><rect x="21" y="29" width="5" height="10" rx="2.5" fill="#ffc46b"/><rect x="38" y="29" width="5" height="10" rx="2.5" fill="#ffc46b"/></svg>Bot Video Downloader</a>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="guides.html">Guides</a><a href="faq.html" aria-current="page">FAQ</a></nav>
+  <a class="btn small" data-store>Add to Chrome</a>
+</header>
+
+<main id="main" data-page="faq">
+<section class="top peach">
+  <div class="wrap">
+    <div class="copy"><h1>Questions and&nbsp;answers</h1><p class="lead">Type a word, or have a look around.</p><label class="search"><span class="vh">Search the questions</span><input id="ask" type="search" placeholder="Sound, YouTube, live…" autocomplete="off"></label></div>
+    <div class="perch" data-perch="top-faq" data-turn="-0.3"></div>
+  </div>
+</section>
+<section class="asks shell">
+  <div class="wrap">
+    <p id="none" role="status" hidden>Nothing matches. Try another word, or write to us below.</p>
+    <div class="qgroup"><h2>Getting started</h2><div class="qa">
+      <details><summary>How do I save a video?</summary><p>Open the page and start the video. Press the extension button, pick a quality and press Download.</p></details>
+      <details><summary>Which sites does it work on?</summary><p>Pages that play video as HLS, MPEG-DASH, MP4, WEBM or MOV, and pages with plain audio files. It doesn’t work on YouTube or on DRM-protected films.</p></details>
+      <details><summary>Is it really free?</summary><p>Yes. There’s no account, no paid tier and no companion app to install.</p></details>
+      <details><summary>Do I have to keep the popup open?</summary><p>No. Once a download has started, you can close it and the work continues. Keep the browser itself open.</p></details>
+    </div></div>
+    <div class="qgroup"><h2>Limits</h2><div class="qa">
+      <details id="youtube"><summary>Why doesn’t it work on YouTube?</summary><p>It’s refused on purpose, in the code. If you try, a screen explains why.</p></details>
+      <details id="drm"><summary>Can it save films from paid streaming services?</summary><p>Not if they’re protected by DRM such as Widevine or FairPlay, and most are. He refuses and tells you the reason.</p></details>
+      <details><summary>What about encrypted HLS?</summary><p>AES-128 encrypted streams work. That’s ordinary encryption, not DRM.</p></details>
+      <details><summary>What am I allowed to save?</summary><p>Your own work, and anything you have the right to keep. The extension is a tool, not permission.</p></details>
+    </div></div>
+    <div class="qgroup"><h2>Files</h2><div class="qa">
+      <details><summary>What do I get at the end?</summary><p>An ordinary video file in your downloads folder, named after the page’s title. A stream is saved as an MP4.</p></details>
+      <details><summary>Will there be sound?</summary><p>Yes. If the site sends the sound separately, he joins it to the picture.</p></details>
+      <details><summary>How do I get subtitles?</summary><p>They’re saved as separate .srt or .vtt files. <a href="guide-subtitles.html">How to use them</a></p></details>
+      <details><summary>Can I record a live stream?</summary><p>Yes, while it’s running. <a href="guide-live-stream.html">How to record one</a></p></details>
+    </div></div>
+    <div class="qgroup"><h2>Trouble</h2><div class="qa">
+      <details><summary>There’s no video in the list</summary><p>Start the video first, then open the extension. If that doesn’t help, <a href="guide-not-found.html">here are six things to try</a>.</p></details>
+      <details><summary>The download stopped halfway</summary><p>Many sites use addresses that expire. Reload the page, start the video and download it again.</p></details>
+      <details><summary>It says there isn’t enough space</summary><p>He checks your disk before a big download. Free some space, or pick a smaller quality.</p></details>
+    </div></div>
+    <div class="qgroup"><h2>Privacy</h2><div class="qa">
+      <details><summary>Do you see what I download?</summary><p>No. There’s no server and no analytics. The only requests go to the site whose video you’re saving.</p></details>
+      <details><summary>Why does it need access to all websites?</summary><p>A video can be on any page. He reads a page only to find the playing video and its name. <a href="how-it-works.html">Every permission, explained</a></p></details>
+      <details><summary>How do I delete my data?</summary><p>Clear the history on the downloads screen. Removing the extension deletes everything it stored.</p></details>
+    </div></div>
+  </div>
+</section>
+<section class="flow help">
+  <div class="wrap">
+    <div class="head"><h2>Still stuck?</h2></div>
+    <div class="grid">
+      <article class="mini"><canvas class="art" data-art="icon" data-icon="bug" data-tone="rose" aria-hidden="true"></canvas><h3>Report a problem</h3><p>Use the button in the extension. It copies a diagnostic text and opens a form. You can read and edit it before you send.</p></article>
+      <article class="mini"><canvas class="art" data-art="icon" data-icon="envelope" data-tone="amber" aria-hidden="true"></canvas><h3>Write an email</h3><p><a href="mailto:botviddownloader@gmail.com">botviddownloader@gmail.com</a></p></article>
+      <article class="mini"><canvas class="art" data-art="icon" data-icon="book-open" data-tone="orange" aria-hidden="true"></canvas><h3>Read a guide</h3><p><a href="guides.html">Six short ones</a>, from streams to subtitles.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <div class="copy"><h2>He’s ready when you&nbsp;are</h2><p class="lead">Made by one designer, not a company.</p><a class="btn" data-store>Add to Chrome, free</a></div>
+    <div class="perch" data-perch="end" data-turn="-0.3"></div>
+  </div>
+  <footer class="wrap">
+    <div><b>Extension</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="faq.html">FAQ</a><a data-store>Chrome Web Store</a></div>
+    <div><b>Guides</b><a href="guide-m3u8.html">Save an m3u8 video</a><a href="guide-live-stream.html">Record a live stream</a><a href="guide-not-found.html">Video not found</a><a href="guides.html">All guides</a></div>
+    <div><b>Contact</b><a href="mailto:botviddownloader@gmail.com">botviddownloader@gmail.com</a><a href="https://botviddownloader.github.io/bot-video-downloader/privacy.html">Privacy policy</a></div>
+    <p>Service names and logos belong to their owners, who are not connected with this extension.</p>
+  </footer>
+</section>
+</main>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>

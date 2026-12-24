@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bot Video Downloader</title>
-<meta name="claude:search" content="Landing page for Bot Video Downloader, a free Chrome extension that saves the video a page is playing as an MP4. A 3D robot cat flies around the page, reacts to clicks and carries files in a playable demo. Bright orange, with a scroll scene where hundreds of tiles assemble into one video frame.">
+<meta name="claude:search" content="Website of Bot Video Downloader, a free Chrome extension that saves the video a page is playing as an MP4. A 3D robot cat flies through every page, can be picked up and thrown, and carries files in a playable demo. Cards hold moving 3D icons. Separate pages cover features, how it works, guides and questions, in bright orange.">
 <meta name="description" content="A free Chrome extension that finds the video a page is playing and saves it as an ordinary MP4. HLS, DASH, live streams and subtitles. No account, no companion app.">
 <meta name="theme-color" content="#ff6b1a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23ff6b1a'/%3E%3Cpath d='M12 30 14 9l14 10h8L50 9l2 21c2 16-6 25-20 25S10 46 12 30Z' fill='%23fff'/%3E%3Crect x='15' y='24' width='34' height='24' rx='11' fill='%23120c14'/%3E%3Crect x='22' y='31' width='5' height='8' rx='2.5' fill='%23ffc46b'/%3E%3Crect x='37' y='31' width='5' height='8' rx='2.5' fill='%23ffc46b'/%3E%3C/svg%3E">
@@ -20,19 +20,20 @@
 <div id="bubble" aria-hidden="true"></div>
 
 <header class="bar">
-  <a class="brand" href="#main"><svg viewBox="0 0 64 60" aria-hidden="true"><path d="M8 28 10 3l16 11h12L54 3l2 25c2 19-8 29-24 29S6 47 8 28Z" fill="#fff"/><rect x="12" y="21" width="40" height="28" rx="13" fill="#120c14"/><rect x="21" y="29" width="5" height="10" rx="2.5" fill="#ffc46b"/><rect x="38" y="29" width="5" height="10" rx="2.5" fill="#ffc46b"/></svg>Bot Video Downloader</a>
-  <nav aria-label="Main"><a href="#demo">Try it</a><a href="#features">Features</a><a href="#limits">Limits</a><a href="#faq">Questions</a></nav>
+  <a class="brand" href="index.html"><svg viewBox="0 0 64 60" aria-hidden="true"><path d="M8 28 10 3l16 11h12L54 3l2 25c2 19-8 29-24 29S6 47 8 28Z" fill="#fff"/><rect x="12" y="21" width="40" height="28" rx="13" fill="#120c14"/><rect x="21" y="29" width="5" height="10" rx="2.5" fill="#ffc46b"/><rect x="38" y="29" width="5" height="10" rx="2.5" fill="#ffc46b"/></svg>Bot Video Downloader</a>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="guides.html">Guides</a><a href="faq.html">FAQ</a></nav>
   <a class="btn small" data-store>Add to Chrome</a>
 </header>
 
-<main id="main">
+<main id="main" data-page="index">
 <section class="hero">
   <div class="wrap">
     <div class="copy">
       <h1>Press play.<br>Keep the&nbsp;video.</h1>
       <p class="lead">Bot Video Downloader finds the video a page is playing and saves it as an ordinary MP4. No account, no companion app, no paid tier.</p>
       <div class="actions"><a class="btn" data-store>Add to Chrome, free</a><a class="btn ghost" href="#demo">Try it on this page</a></div>
-      <p class="note">Doesn’t work on YouTube or DRM-protected films. <a href="#limits">Here’s why</a></p>
+      <p class="note">Doesn’t work on YouTube or DRM-protected films. <a href="faq.html#youtube">Here’s why</a></p>
     </div>
     <div class="perch" data-perch="hero" data-turn="-0.28"></div>
   </div>
@@ -84,42 +85,62 @@
     <div class="head"><h2>He sweats the small&nbsp;stuff</h2></div>
     <div class="perch" data-perch="features" data-turn="-0.4"></div>
     <div class="grid">
-      <article class="names"><h3>Files you can find again</h3><p>Saved under the page’s own title, caption or film name instead of the server’s address.</p><div class="rename"><s>a7f3c9e1_v4_1080.m3u8</s><b>Paper crane at dusk.mp4</b></div></article>
-      <article class="live"><h3>Live streams, recorded</h3><p>He records while the stream runs, until you say stop.</p><button type="button" id="rec" aria-pressed="true"><i></i><span>00:00:00</span><em>Stop</em></button></article>
-      <article class="ladder"><h3>Every quality, with its size</h3><p>See what each one weighs before you choose.</p><div id="ladder"></div></article>
-      <article class="sound"><h3>Never a silent film</h3><p>When a site sends the sound as a separate track, he joins it to the picture.</p><div class="tracks" aria-hidden="true"><i></i><i></i></div></article>
-      <article class="junk"><h3>Only the real video</h3><p>Adverts, previews and stray pieces are filtered out. He also shows you what he skipped, and why.</p><ul aria-hidden="true"><li>Paper crane at dusk</li><li>advert, 0:15</li><li>preview frames</li></ul></article>
-      <article class="subs"><h3>Subtitles on the side</h3><p>Saved as separate .srt or .vtt files, never burned into the picture.</p><div aria-hidden="true"><span>00:00:04 to 00:00:07</span>It learned to fly from the wind.</div></article>
-      <article class="disk"><h3>Checks for space first</h3><p>If a big download won’t fit on your disk, you hear about it before it starts.</p><div aria-hidden="true"><i></i>Needs 8.2 GB<span>5.1 GB free on this disk</span></div></article>
+      <article class="names"><h3>Files you can find again</h3><p>Saved under the page’s own title, caption or film name instead of the server’s address.</p><canvas class="art" data-art="names" aria-hidden="true"></canvas></article>
+      <article class="live"><h3>Live streams, recorded</h3><p>He records while the stream runs, until you say stop.</p><canvas class="art" data-art="live" aria-hidden="true"></canvas><button type="button" id="rec" aria-pressed="true"><i></i><span>00:00:00</span><em>Stop</em></button></article>
+      <article class="ladder"><h3>Every quality, with its size</h3><p>See what each one weighs before you choose.</p><canvas class="art" data-art="ladder" aria-hidden="true"></canvas><div data-ladder></div></article>
+      <article class="sound"><h3>Never a silent film</h3><p>When a site sends the sound as a separate track, he joins it to the picture.</p><canvas class="art" data-art="sound" aria-hidden="true"></canvas></article>
+      <article class="junk"><h3>Only the real video</h3><p>Adverts, previews and stray pieces are filtered out. He also shows you what he skipped, and why.</p><canvas class="art" data-art="junk" aria-hidden="true"></canvas></article>
+      <article class="subs"><h3>Subtitles on the side</h3><p>Saved as separate .srt or .vtt files, never burned into the picture.</p><canvas class="art" data-art="subs" aria-hidden="true"></canvas></article>
+      <article class="disk"><h3>Checks for space first</h3><p>If a big download won’t fit on your disk, you hear about it before it starts.</p><canvas class="art" data-art="disk" aria-hidden="true"></canvas></article>
     </div>
-    <p class="langs-title">He speaks 51 languages</p>
+    <p class="more"><a class="btn" href="features.html">See every feature</a></p>
+    <p class="langs-title"><canvas class="art" data-art="globe" aria-hidden="true"></canvas>He speaks 51 languages</p>
   </div>
   <div class="langs" aria-label="Interface languages"><p id="langs"></p></div>
 </section>
 
+<section class="flow">
+  <div class="wrap">
+    <div class="head"><h2>Nothing leaves your&nbsp;computer</h2><p>There’s no server in the middle. He works inside your browser and saves straight to your disk.</p></div>
+    <canvas class="art" data-art="flow" aria-hidden="true"></canvas>
+    <div class="three">
+      <div><h3>The site</h3><p>Sends the video to your browser, the way it does when you watch.</p></div>
+      <div><h3>Your browser</h3><p>He picks up the pieces here and puts them together.</p></div>
+      <div><h3>Your disk</h3><p>The finished file lands where your downloads always go.</p></div>
+    </div>
+  </div>
+</section>
+<section class="free shell">
+  <div class="wrap">
+    <div class="head"><h2>Free, and that’s the whole&nbsp;price</h2></div>
+    <div class="grid">
+      <article class="mini"><canvas class="art" data-art="icon" data-icon="coins" data-tone="amber" aria-hidden="true"></canvas><h3>No paid tier</h3><p>Every feature is in the one version. There’s nothing to upgrade to.</p></article>
+      <article class="mini"><canvas class="art" data-art="icon" data-icon="user-slash" data-tone="rose" aria-hidden="true"></canvas><h3>No account</h3><p>Install it and press play. He never asks who you are.</p></article>
+      <article class="mini"><canvas class="art" data-art="icon" data-icon="box-open" data-tone="orange" aria-hidden="true"></canvas><h3>No companion app</h3><p>Everything runs in the extension. Nothing else to install.</p></article>
+    </div>
+  </div>
+</section>
 <section class="limits" id="limits">
   <div class="wrap">
     <div class="perch" data-perch="limits" data-turn="0.2"></div>
     <div><h2>Three things he won’t&nbsp;do</h2>
       <dl>
-        <div><dt>YouTube</dt><dd>Refused on purpose, in the code. If you try, a screen explains why.</dd></div>
-        <div><dt>Break DRM</dt><dd>Films protected by Widevine or FairPlay stay protected. He tells you the reason.</dd></div>
-        <div><dt>Send your data anywhere</dt><dd>There’s no server and no analytics. The only requests go to the site whose video you’re saving. <a href="https://botviddownloader.github.io/bot-video-downloader/privacy.html">Read the privacy policy</a></dd></div>
+        <div data-art-card><dt><canvas class="art" data-art="ban" aria-hidden="true"></canvas>YouTube</dt><dd>Refused on purpose, in the code. If you try, a screen explains why.</dd></div>
+        <div data-art-card><dt><canvas class="art" data-art="lock" aria-hidden="true"></canvas>Break DRM</dt><dd>Films protected by Widevine or FairPlay stay protected. He tells you the reason.</dd></div>
+        <div data-art-card><dt><canvas class="art" data-art="eye" aria-hidden="true"></canvas>Send your data anywhere</dt><dd>There’s no server and no analytics. The only requests go to the site whose video you’re saving. <a href="https://botviddownloader.github.io/bot-video-downloader/privacy.html">Read the privacy policy</a></dd></div>
       </dl></div>
   </div>
 </section>
 
-<section class="faq shell" id="faq">
+<section class="guides shell">
   <div class="wrap">
-    <h2>Good questions</h2>
-    <div class="qa">
-      <details open><summary>Which sites does it work on?</summary><p>Pages that play video as HLS, MPEG-DASH, MP4, WEBM or MOV, and plain audio files. It doesn’t work on YouTube or on DRM-protected films.</p></details>
-      <details><summary>I can’t see any video in the list. What now?</summary><p>Start the video first, then press the extension button. He lists what the page has actually begun to play. If it’s still empty, use “Report a problem” inside the extension.</p></details>
-      <details><summary>Is it really free?</summary><p>Yes. There’s no account, no paid tier and no companion app to install.</p></details>
-      <details><summary>Do I have to keep the window open?</summary><p>You can close the extension’s window as soon as the download starts. The work continues without it.</p></details>
-      <details><summary>Why does it ask for access to all websites?</summary><p>A video can be on any page, and he can only see the ones he’s allowed to look at. The <a href="https://botviddownloader.github.io/bot-video-downloader/privacy.html">privacy policy</a> explains every permission.</p></details>
-      <details><summary>What am I allowed to save?</summary><p>Your own work, and anything you have the right to keep. The extension is a tool, not permission.</p></details>
+    <div class="head"><h2>Short guides, no&nbsp;fluff</h2></div>
+    <div class="cards">
+      <a class="gcard" href="guide-m3u8.html" data-art-card><canvas class="art" data-art="icon" data-icon="layer-group" data-tone="orange" aria-hidden="true"></canvas><h3>How to save an m3u8 video in Chrome</h3><p>What an m3u8 link really is, and how to turn it into one MP4.</p></a>
+      <a class="gcard" href="guide-live-stream.html" data-art-card><canvas class="art" data-art="icon" data-icon="tower-broadcast" data-tone="rose" aria-hidden="true"></canvas><h3>How to record a live stream</h3><p>Start, stop, and what to check before a long one.</p></a>
+      <a class="gcard" href="guide-not-found.html" data-art-card><canvas class="art" data-art="icon" data-icon="magnifying-glass" data-tone="ink" aria-hidden="true"></canvas><h3>The video isn’t in the list</h3><p>Six things to try, in the order that fixes it fastest.</p></a>
     </div>
+    <p class="more"><a class="btn" href="guides.html">All guides</a></p>
   </div>
 </section>
 
@@ -128,7 +149,12 @@
     <div class="copy"><h2>He’s ready when you&nbsp;are</h2><p class="lead">Made by one designer, not a company.</p><a class="btn" data-store>Add to Chrome, free</a></div>
     <div class="perch" data-perch="end" data-turn="-0.3"></div>
   </div>
-  <footer class="wrap"><p>Bot Video Downloader</p><p><a data-store>Chrome Web Store</a><a href="https://botviddownloader.github.io/bot-video-downloader/privacy.html">Privacy policy</a><a href="mailto:botviddownloader@gmail.com">botviddownloader@gmail.com</a></p></footer>
+  <footer class="wrap">
+    <div><b>Extension</b><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="faq.html">FAQ</a><a data-store>Chrome Web Store</a></div>
+    <div><b>Guides</b><a href="guide-m3u8.html">Save an m3u8 video</a><a href="guide-live-stream.html">Record a live stream</a><a href="guide-not-found.html">Video not found</a><a href="guides.html">All guides</a></div>
+    <div><b>Contact</b><a href="mailto:botviddownloader@gmail.com">botviddownloader@gmail.com</a><a href="https://botviddownloader.github.io/bot-video-downloader/privacy.html">Privacy policy</a></div>
+    <p>Service names and logos belong to their owners, who are not connected with this extension.</p>
+  </footer>
 </section>
 </main>
 <script type="module" src="js/site.js"></script>

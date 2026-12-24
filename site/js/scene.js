@@ -4,6 +4,10 @@
 import * as THREE from './vendor/three.module.min.js';
 import { createBot, studioEnvironment, superball, BOT_HEIGHT } from './bot.js';
 import { drawFilm } from './film.js';
+import { icon, slab } from './shapes.js';
+
+/* the app tiles that circle the bot: icon, tile colour, icon colour */
+const SERVICES = [['vimeo-v', 0x17b1e7], ['twitch', 0x8b3dff], ['reddit-alien', 0xffffff, 0xff4500], ['tiktok', 0x111014], ['instagram', 0xe5337b], ['x-twitter', 0xffffff, 0x111014], ['facebook-f', 0x0866ff], ['dailymotion', 0x12284c]];
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const ease = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
@@ -36,8 +40,12 @@ export function startScene({ canvas, still, bubble }) {
   const COLS = 32, ROWS = 18, N = COLS * ROWS;
   const tileGeo = superball(0.5, 0.5, 0.16, 7, 12), tileMat = new THREE.MeshStandardMaterial({ roughness: 0.55 });
   const frameTiles = new THREE.InstancedMesh(tileGeo, tileMat, N);
-  const drift = new THREE.InstancedMesh(tileGeo, new THREE.MeshStandardMaterial({ roughness: 0.4 }), 26);
-  frameTiles.frustumCulled = drift.frustumCulled = false; scene.add(frameTiles, drift);
+  frameTiles.frustumCulled = false; scene.add(frameTiles);
+  const gloss = (color) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.34, clearcoat: 0.7, clearcoatRoughness: 0.2 });
+  const apps = SERVICES.map(([name, tile, ink = 0xffffff], i) => {
+    const g = new THREE.Group(), glyph = icon(name, 0.56, gloss(ink), 0.12, 0.5); glyph.position.z = 0.14;
+    g.add(slab(1, 1, 0.24, 0.27, gloss(tile)), glyph); g.userData = { x: 0, y: 0, s: 0, ring: i % 2, a: i / SERVICES.length * Math.PI * 2, fresh: true }; scene.add(g); return g;
+  });
   {
     const c = document.createElement('canvas'); c.width = COLS * 8; c.height = ROWS * 8;
     const g = c.getContext('2d', { willReadFrequently: true }); drawFilm(g, c.width, c.height, 2.6);
@@ -46,25 +54,33 @@ export function startScene({ canvas, still, bubble }) {
       const d = g.getImageData((i % COLS) * 8 + 4, Math.floor(i / COLS) * 8 + 4, 1, 1).data;
       frameTiles.setColorAt(i, col.setRGB(d[0] / 255, d[1] / 255, d[2] / 255, THREE.SRGBColorSpace));
     }
-    const palette = [0xffffff, 0x1d1220, 0xffc46b, 0xf1eef3];
-    for (let i = 0; i < drift.count; i++) drift.setColorAt(i, col.set(palette[i % 4]));
   }
   const dummy = new THREE.Object3D();
-  const lines = document.querySelector('.lines'), stage = document.querySelector('[data-stage]'), frameBox = document.querySelector('[data-frame]');
-  const heroPerch = document.querySelector('[data-perch=hero]');
+  let lines, stage, frameBox, perches;
+  function rebind() {   // after a page change
+    lines = document.querySelector('.lines'); stage = document.querySelector('[data-stage]'); frameBox = document.querySelector('[data-frame]');
+    perches = [...document.querySelectorAll('[data-perch]')];
+  }
+  rebind();
+  /* two tilted orbits around the bot, wherever it goes in the first and last scenes */
+  function updateApps(now, dt) {
+    const out = ['hero', 'end', 'held'].includes(cur.id);
+    for (const g of apps) {
+      const u = g.userData, a = u.a + now * (still ? 0 : u.ring ? -0.2 : 0.26), far = Math.sin(a), rx = Math.min(cur.h * (u.ring ? 0.49 : 0.45), vw * 0.41);
+      let x = cur.x + Math.cos(a) * rx, y = cur.y + cur.h * (0.02 + far * (u.ring ? 0.3 : 0.2) + Math.cos(a) * (u.ring ? 0.2 : -0.16) + Math.sin(now * 1.3 + u.a * 3) * (still ? 0 : 0.015));
+      x = Math.min(x, vw - cur.h * 0.07);
+      const away = Math.hypot(x - pointer.px, y - pointer.py), reach = cur.h * 0.2;       // tiles shy away from the cursor
+      if (pointer.seen && !still && away < reach) { const push = (reach - away) / (away || 1) * 0.8; x += (x - pointer.px) * push; y += (y - pointer.py) * push; }
+      const k = still || u.fresh ? 1 : 1 - Math.exp(-dt * (4.5 + u.ring * 2)); u.fresh = false;
+      u.x += (x - u.x) * k; u.y += (y - u.y) * k; u.s += ((out ? 1 : 0) - u.s) * (still ? 1 : 1 - Math.exp(-dt * 5));
+      g.visible = u.s > 0.01; if (!g.visible) continue;
+      place(g, u.x, u.y, far * 1.5); g.scale.setScalar(cur.h * (vw < 700 ? 0.135 : 0.118) * unit * u.s);
+      g.rotation.set(Math.sin(now * 0.9 + u.a) * 0.22, Math.sin(now * 0.7 + u.a * 2) * 0.5 + (u.x - cur.x) / (rx * 4), Math.sin(now * 0.8 + u.a * 5) * 0.16);
+    }
+  }
 
   function updateTiles(now) {
-    const h = heroPerch.getBoundingClientRect();
-    drift.visible = h.bottom > -200;
-    if (drift.visible) {
-      for (let i = 0; i < drift.count; i++) {
-        const a = rand(i, 1) * 6.283 + now * (still ? 0 : 0.05 + rand(i, 2) * 0.06), r = 0.56 + rand(i, 3) * 0.42, z = (rand(i, 4) - 0.65) * 3.4;
-        place(dummy, h.left + h.width / 2 + Math.cos(a) * r * h.height * 0.62 + pointer.x * z * 14, h.top + h.height / 2 + Math.sin(a) * r * h.height * 0.6 + pointer.y * z * 10, z);
-        dummy.scale.setScalar(h.height * (0.018 + rand(i, 5) * 0.034) * unit);
-        dummy.rotation.set(now * rand(i, 6) * 0.7 + i, now * rand(i, 7) * 0.6 + i * 2, i); dummy.updateMatrix(); drift.setMatrixAt(i, dummy.matrix);
-      }
-      drift.instanceMatrix.needsUpdate = true;
-    }
+    if (!stage) { frameTiles.visible = false; return; }
     const s = stage.getBoundingClientRect(), f = frameBox.getBoundingClientRect();
     frameTiles.visible = s.top < vh && s.bottom > 0;
     if (!frameTiles.visible) return;
@@ -90,7 +106,6 @@ export function startScene({ canvas, still, bubble }) {
   }
 
   /* ---- flight ---- */
-  const perches = [...document.querySelectorAll('[data-perch]')];
   const pointer = { x: 0, y: 0, px: 0, py: 0, seen: false };
   addEventListener('pointermove', (e) => { pointer.x = e.clientX / vw * 2 - 1; pointer.y = e.clientY / vh * 2 - 1; pointer.px = e.clientX; pointer.py = e.clientY; pointer.seen = e.pointerType === 'mouse'; }, { passive: true });
 
@@ -109,11 +124,11 @@ export function startScene({ canvas, still, bubble }) {
       if (seen > 0.35 && v > score) { score = v; best = { id: el.dataset.perch, x: r.left + r.width / 2, y: r.top + r.height / 2, h: Math.min(r.height, r.width * 1.24), turn: +el.dataset.turn || 0 }; }
     }
     // nothing free on screen: tuck in at the edge and peek out
-    return best || { id: 'peek', x: vw - 4, y: vh * 0.72, h: vw < 700 ? 104 : 150, turn: -0.55 };
+    return best || { id: 'peek', x: vw < 700 ? vw + 8 : vw - 4, y: vh * 0.74, h: vw < 700 ? 96 : 150, turn: -0.55 };
   }
   let held = null; // set while someone is carrying the bot
   const cur = { id: '', x: 0, y: 0, h: 100, vx: 0, vy: 0, vh: 0, yaw: 0, bank: 0, speed: 0 };
-  { const t = target(); Object.assign(cur, { x: still ? t.x : vw * 0.62, y: still ? t.y : vh * 1.5, h: t.h, yaw: t.turn }); }
+  { const t = target(); Object.assign(cur, { x: still ? t.x : vw * 0.62, y: still ? t.y : vh * 1.25, h: t.h, yaw: t.turn }); }
 
   const now = () => performance.now() / 1000;
   let pokes = 0, lastPoke = 0, bubbleUntil = 0, idleAt = now() + 5;
@@ -166,7 +181,7 @@ export function startScene({ canvas, still, bubble }) {
       if (parked) cur.y -= dy * 0.9;
       const wander = to.id === 'peek' || to.id === 'errand' || held ? 0 : to.h * 0.05;
       const tx = to.x + Math.sin(time * 0.61) * wander, ty = to.y + Math.sin(time * 0.93 + 1) * wander * 0.8;
-      const K = held ? 190 : 30, C = held ? 20 : 8.6, steps = 3;
+      const K = held ? 190 : 30, C = held ? 22 : 10, steps = 3;
       for (let i = 0; i < steps; i++) {
         const h = dt / steps;
         cur.vx += ((tx - cur.x) * K - cur.vx * C) * h; cur.vy += ((ty - cur.y) * K - cur.vy * C) * h; cur.vh += ((to.h - cur.h) * 34 - cur.vh * 11.6) * h;
@@ -186,7 +201,7 @@ export function startScene({ canvas, still, bubble }) {
 
     place(bot.root, cur.x, cur.y); bot.root.scale.setScalar(cur.h * unit / BOT_HEIGHT); bot.root.rotation.z = cur.bank + (still ? 0 : Math.sin(time * 1.1) * 0.03);
     bot.update(time, dt, { look, speed: cur.speed, yaw: cur.yaw, still });
-    updateTiles(elapsed);
+    updateTiles(elapsed); updateApps(elapsed, dt);
 
     if (time > bubbleUntil) bubble.classList.remove('on');
     const bw = bubble.offsetWidth;
@@ -198,13 +213,14 @@ export function startScene({ canvas, still, bubble }) {
   function arrive(id) {
     if (still || visited.includes(`|${id}|`)) return;
     visited += `|${id}|`;
-    const first = { hero: ['wave', 1500], demo: ['point', 1100], features: ['cheer', 1100], limits: ['no', 1000], end: ['wave', 1100] }[id];
+    const first = { hero: ['wave', 1500], demo: ['point', 1100], features: ['cheer', 1100], limits: ['no', 1000], end: ['wave', 1100] }[id] || (id.startsWith('top-') ? ['wave', 900] : id.startsWith('read-') ? ['point', 1200] : null);
     if (first) { idleAt = now() + 7; setTimeout(() => { if (cur.id !== id) return; act(first[0]); if (id === 'hero') say(pointer.seen || matchMedia('(hover: hover)').matches ? 'Hi! You can pick me up.' : 'Hi! Tap me.', 3.4); }, first[1]); }
   }
   requestAnimationFrame(frame);
 
   return {
     act, say,
+    rebind() { rebind(); errand = null; scrollY0 = window.scrollY; if (!still) { cur.vy -= 260; act('flip'); } },
     /* fly to a point on an element (fx, fy are fractions of its box) for a while */
     visit(el, { fx = 0.5, fy = 0.5, h = 160, turn = 0, seconds = 1.5 }) { if (!still) errand = { el, fx, fy, h, turn, until: now() + seconds }; },
     release() { errand = null; },

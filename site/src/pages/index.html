@@ -1,0 +1,117 @@
+<!-- {"title": "Bot Video Downloader", "description": "A free Chrome extension that finds the video a page is playing and saves it as an ordinary MP4. HLS, DASH, live streams and subtitles. No account, no companion app.", "about": "Website of Bot Video Downloader, a free Chrome extension that saves the video a page is playing as an MP4. A 3D robot cat flies through every page, can be picked up and thrown, and carries files in a playable demo. Cards hold moving 3D icons. Separate pages cover features, how it works, guides and questions, in bright orange."} -->
+<section class="hero">
+  <div class="wrap">
+    <div class="copy">
+      <h1>Press play.<br>Keep the&nbsp;video.</h1>
+      <p class="lead">Bot Video Downloader finds the video a page is playing and saves it as an ordinary MP4. No account, no companion app, no paid tier.</p>
+      <div class="actions"><a class="btn" data-store>Add to Chrome, free</a><a class="btn ghost" href="#demo">Try it on this page</a></div>
+      <p class="note">Doesn’t work on YouTube or DRM-protected films. <a href="faq.html#youtube">Here’s why</a></p>
+    </div>
+    <div class="perch" data-perch="hero" data-turn="-0.28"></div>
+  </div>
+</section>
+
+<section class="demo shell" id="demo">
+  <div class="wrap">
+    <div class="head"><h2>Go on, put him to&nbsp;work</h2><p>Three steps, the same as in Chrome. The film is made up and nothing is really downloaded.</p></div>
+    <div class="perch" data-perch="demo" data-turn="-0.3"></div>
+    <div class="browser">
+      <div class="chrome"><i></i><i></i><i></i><span class="url">example.com/crane</span>
+        <button class="ext" id="ext" type="button" aria-label="Open Bot Video Downloader" aria-expanded="false" aria-controls="popup"><svg viewBox="0 0 64 60" aria-hidden="true"><path d="M8 28 10 3l16 11h12L54 3l2 25c2 19-8 29-24 29S6 47 8 28Z" fill="#fff"/><rect x="12" y="21" width="40" height="28" rx="13" fill="#120c14"/><rect x="21" y="29" width="5" height="10" rx="2.5" fill="#ffc46b"/><rect x="38" y="29" width="5" height="10" rx="2.5" fill="#ffc46b"/></svg><b id="badge" hidden>1</b></button></div>
+      <div class="player"><canvas id="film" width="960" height="540" role="img" aria-label="A paper crane flying over hills at sunset"></canvas>
+        <button id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.500 3.64A1 1 0 0 0 7 4.5Z" fill="currentColor"/></svg>Press play</button>
+        <div class="scrub"><i id="scrub"></i></div></div>
+      <p class="title">Paper crane at dusk</p>
+    </div>
+    <div class="popup" id="popup" data-state="idle">
+      <p class="hint" id="hint" role="status">Press play first, so the page shows what it has.</p>
+      <div class="found">
+        <p class="name">Paper crane at dusk</p>
+        <fieldset id="rungs"><legend class="vh">Quality</legend></fieldset>
+        <label class="sub"><input type="checkbox" id="subs" checked>Subtitles, English <span>.srt</span></label>
+        <button class="btn wide" id="save" type="button">Download</button>
+        <div class="meter" id="meter" hidden><i></i></div>
+      </div>
+    </div>
+    <div class="shelf"><h3>Downloads</h3><ul id="shelf"><li class="empty">Saved files land here.</li></ul></div>
+  </div>
+</section>
+
+<section class="build" data-stage data-step="0">
+  <div class="pin">
+    <div class="wrap">
+      <div class="lines">
+        <h2 class="vh">How a stream becomes one file</h2>
+        <p>A stream isn’t a file. It’s hundreds of small pieces.</p>
+        <p>He collects every piece in order, and brings the sound along.</p>
+        <p>You get one ordinary MP4 that plays anywhere.</p>
+      </div>
+      <div class="perch" data-perch="build" data-turn="0.45"></div>
+      <div class="frame"><div data-frame><canvas id="film2" width="960" height="540" aria-hidden="true"></canvas></div><p class="file">Paper crane at dusk.mp4</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="features shell" id="features">
+  <div class="wrap">
+    <div class="head"><h2>He sweats the small&nbsp;stuff</h2></div>
+    <div class="perch" data-perch="features" data-turn="-0.4"></div>
+    <div class="grid">
+      <article class="names"><h3>Files you can find again</h3><p>Saved under the page’s own title, caption or film name instead of the server’s address.</p><canvas class="art" data-art="names" aria-hidden="true"></canvas></article>
+      <article class="live"><h3>Live streams, recorded</h3><p>He records while the stream runs, until you say stop.</p><canvas class="art" data-art="live" aria-hidden="true"></canvas><button type="button" id="rec" aria-pressed="true"><i></i><span>00:00:00</span><em>Stop</em></button></article>
+      <article class="ladder"><h3>Every quality, with its size</h3><p>See what each one weighs before you choose.</p><canvas class="art" data-art="ladder" aria-hidden="true"></canvas><div data-ladder></div></article>
+      <article class="sound"><h3>Never a silent film</h3><p>When a site sends the sound as a separate track, he joins it to the picture.</p><canvas class="art" data-art="sound" aria-hidden="true"></canvas></article>
+      <article class="junk"><h3>Only the real video</h3><p>Adverts, previews and stray pieces are filtered out. He also shows you what he skipped, and why.</p><canvas class="art" data-art="junk" aria-hidden="true"></canvas></article>
+      <article class="subs"><h3>Subtitles on the side</h3><p>Saved as separate .srt or .vtt files, never burned into the picture.</p><canvas class="art" data-art="subs" aria-hidden="true"></canvas></article>
+      <article class="disk"><h3>Checks for space first</h3><p>If a big download won’t fit on your disk, you hear about it before it starts.</p><canvas class="art" data-art="disk" aria-hidden="true"></canvas></article>
+    </div>
+    <p class="more"><a class="btn" href="features.html">See every feature</a></p>
+    <p class="langs-title"><canvas class="art" data-art="globe" aria-hidden="true"></canvas>He speaks 51 languages</p>
+  </div>
+  <div class="langs" aria-label="Interface languages"><p id="langs"></p></div>
+</section>
+
+<section class="flow">
+  <div class="wrap">
+    <div class="head"><h2>Nothing leaves your&nbsp;computer</h2><p>There’s no server in the middle. He works inside your browser and saves straight to your disk.</p></div>
+    <canvas class="art" data-art="flow" aria-hidden="true"></canvas>
+    <div class="three">
+      <div><h3>The site</h3><p>Sends the video to your browser, the way it does when you watch.</p></div>
+      <div><h3>Your browser</h3><p>He picks up the pieces here and puts them together.</p></div>
+      <div><h3>Your disk</h3><p>The finished file lands where your downloads always go.</p></div>
+    </div>
+  </div>
+</section>
+<section class="free shell">
+  <div class="wrap">
+    <div class="head"><h2>Free, and that’s the whole&nbsp;price</h2></div>
+    <div class="grid">
+      <article class="mini"><canvas class="art" data-art="icon" data-icon="coins" data-tone="amber" aria-hidden="true"></canvas><h3>No paid tier</h3><p>Every feature is in the one version. There’s nothing to upgrade to.</p></article>
+      <article class="mini"><canvas class="art" data-art="icon" data-icon="user-slash" data-tone="rose" aria-hidden="true"></canvas><h3>No account</h3><p>Install it and press play. He never asks who you are.</p></article>
+      <article class="mini"><canvas class="art" data-art="icon" data-icon="box-open" data-tone="orange" aria-hidden="true"></canvas><h3>No companion app</h3><p>Everything runs in the extension. Nothing else to install.</p></article>
+    </div>
+  </div>
+</section>
+<section class="limits" id="limits">
+  <div class="wrap">
+    <div class="perch" data-perch="limits" data-turn="0.2"></div>
+    <div><h2>Three things he won’t&nbsp;do</h2>
+      <dl>
+        <div data-art-card><dt><canvas class="art" data-art="ban" aria-hidden="true"></canvas>YouTube</dt><dd>Refused on purpose, in the code. If you try, a screen explains why.</dd></div>
+        <div data-art-card><dt><canvas class="art" data-art="lock" aria-hidden="true"></canvas>Break DRM</dt><dd>Films protected by Widevine or FairPlay stay protected. He tells you the reason.</dd></div>
+        <div data-art-card><dt><canvas class="art" data-art="eye" aria-hidden="true"></canvas>Send your data anywhere</dt><dd>There’s no server and no analytics. The only requests go to the site whose video you’re saving. <a href="https://botviddownloader.github.io/bot-video-downloader/privacy.html">Read the privacy policy</a></dd></div>
+      </dl></div>
+  </div>
+</section>
+
+<section class="guides shell">
+  <div class="wrap">
+    <div class="head"><h2>Short guides, no&nbsp;fluff</h2></div>
+    <div class="cards">
+      <a class="gcard" href="guide-m3u8.html" data-art-card><canvas class="art" data-art="icon" data-icon="layer-group" data-tone="orange" aria-hidden="true"></canvas><h3>How to save an m3u8 video in Chrome</h3><p>What an m3u8 link really is, and how to turn it into one MP4.</p></a>
+      <a class="gcard" href="guide-live-stream.html" data-art-card><canvas class="art" data-art="icon" data-icon="tower-broadcast" data-tone="rose" aria-hidden="true"></canvas><h3>How to record a live stream</h3><p>Start, stop, and what to check before a long one.</p></a>
+      <a class="gcard" href="guide-not-found.html" data-art-card><canvas class="art" data-art="icon" data-icon="magnifying-glass" data-tone="ink" aria-hidden="true"></canvas><h3>The video isn’t in the list</h3><p>Six things to try, in the order that fixes it fastest.</p></a>
+    </div>
+    <p class="more"><a class="btn" href="guides.html">All guides</a></p>
+  </div>
+</section>

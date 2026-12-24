@@ -1,15 +1,21 @@
 # Bot Video Downloader: website
 
-The current site. Static files, no build step.
+The current site. The finished pages are static files and need no server code.
 
 ```
-index.html            markup and copy
+src/layout.html       header, footer and everything around a page
+src/pages/*.html      the content of each page (edit these)
+build.mjs             puts pages into the layout: node build.mjs
+*.html                the finished pages (generated, don't edit by hand)
 css/site.css          all styling
-js/site.js            demo, live-recording card, header; loads the 3D layer
-js/scene.js           the 3D layer: flight, dragging, video pieces
+js/site.js            menu, demo, search, moving between pages
+js/scene.js           the bot's flight, the service tiles, the video pieces
+js/art.js             the moving 3D pictures inside the cards
+js/shapes.js          turns icons into solid 3D shapes
+js/icons.js           Font Awesome Free icons (CC BY 4.0) as paths
 js/bot.js             the mascot, modelled in code (no 3D model file)
 js/film.js            the small paper-crane film used in the demo
-js/vendor/            three.js r170 (MIT, see LICENSE)
+js/vendor/            three.js r170 and its SVGLoader (MIT, see LICENSE)
 assets/bot.webp       picture of the mascot, shown when WebGL is unavailable
 ```
 
@@ -34,3 +40,11 @@ With "reduce motion" switched on, it stays still in its boxes.
 Every claim comes from the Chrome Web Store listing and the privacy policy.
 Keep it that way: the extension does not work on YouTube or with DRM. File
 names, sizes and times shown in the demo and cards are samples.
+
+Don't copy text from other downloaders' sites. They can suggest a topic, but the
+wording here is always our own.
+
+## Service icons
+
+The tiles that circle the mascot are listed in `SERVICES` in `js/scene.js`.
+Keep only services the extension has been tested with. YouTube isn't one.
