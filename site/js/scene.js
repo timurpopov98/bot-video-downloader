@@ -3,7 +3,7 @@
    whichever one is most in view, so CSS decides where it has room. */
 import * as THREE from './vendor/three.module.min.js';
 import { createBot, studioEnvironment, superball, BOT_HEIGHT } from './bot.js';
-import { drawFilm } from './film.js';
+import { drawStill, ready } from './film.js';
 import { icon, slab } from './shapes.js';
 
 /* the app tiles that circle the bot: icon, tile colour, icon colour */
@@ -46,15 +46,16 @@ export function startScene({ canvas, still, bubble }) {
     const g = new THREE.Group(), glyph = icon(name, 0.56, gloss(ink), 0.12, 0.5); glyph.position.z = 0.14;
     g.add(slab(1, 1, 0.24, 0.27, gloss(tile)), glyph); g.userData = { x: 0, y: 0, s: 0, ring: i % 2, a: i / SERVICES.length * Math.PI * 2, fresh: true }; scene.add(g); return g;
   });
-  {
+  const col = new THREE.Color(0x1d1220); for (let i = 0; i < N; i++) frameTiles.setColorAt(i, col);
+  ready.then(() => {
     const c = document.createElement('canvas'); c.width = COLS * 8; c.height = ROWS * 8;
-    const g = c.getContext('2d', { willReadFrequently: true }); drawFilm(g, c.width, c.height, 2.6);
-    const col = new THREE.Color();
+    const g = c.getContext('2d', { willReadFrequently: true }); drawStill(g, c.width, c.height);
     for (let i = 0; i < N; i++) {
       const d = g.getImageData((i % COLS) * 8 + 4, Math.floor(i / COLS) * 8 + 4, 1, 1).data;
       frameTiles.setColorAt(i, col.setRGB(d[0] / 255, d[1] / 255, d[2] / 255, THREE.SRGBColorSpace));
     }
-  }
+    frameTiles.instanceColor.needsUpdate = true;
+  });
   const dummy = new THREE.Object3D();
   let lines, stage, frameBox, perches;
   function rebind() {   // after a page change

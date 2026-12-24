@@ -6,7 +6,7 @@ import * as THREE from './vendor/three.module.min.js';
 import { icon, slab, solid } from './shapes.js';
 import { studioEnvironment } from './bot.js';
 import { M, PI, actor, at, ball, clamp, ease, group, mix, plastic, pop, print, seg, show, spring, words } from './kit.js';
-import { drawFilm } from './film.js';
+import { drawLive, drawStill, ready } from './film.js';
 
 /* ---- the pictures ----
    Each returns { root, need: [w, h] the space it fills, pose: the second shown when motion is off,
@@ -15,7 +15,7 @@ const SCENES = {
   /* a server's file name flips over to the page's title */
   names() {
     const file = icon('file-video', 1.55, M.white, 0.3), tag = icon('tag', 0.8, M.amber, 0.2), top = at(slab(3.7, 0.86, 0.1, 0.24, M.ink), 0, 0, 0.05), back = at(slab(3.7, 0.86, 0.1, 0.24, M.white), 0, 0, -0.05);
-    const a = at(print(3.4, 0.5, words('a7f3c9e1_v4.m3u8', '#a99cb0', 600)), 0, 0, 0.106), b = at(print(3.4, 0.5, words('Paper crane at dusk', '#1d1220', 700)), 0, 0, -0.106);
+    const a = at(print(3.4, 0.5, words('a7f3c9e1_v4.m3u8', '#a99cb0', 600)), 0, 0, 0.106), b = at(print(3.4, 0.5, words('Into the nebula', '#1d1220', 700)), 0, 0, -0.106);
     b.rotation.x = PI;
     const plate = group(top, back, a, b), left = group(file), root = group(left, plate, tag);
     let wide = true;
@@ -70,7 +70,7 @@ const SCENES = {
   },
   /* the sound slides under the picture and locks on */
   sound() {
-    let clock = 2.6; const film = print(2.72, 1.32, (g, w, h) => { g.beginPath(); g.roundRect(0, 0, w, h, h * 0.09); g.clip(); drawFilm(g, w, h, clock); }, 170); film.material.transparent = true;
+    let clock = 0; const film = print(2.72, 1.32, (g, w, h) => { g.beginPath(); g.roundRect(0, 0, w, h, h * 0.09); g.clip(); (clock ? drawLive : drawStill)(g, w, h); }, 170); film.material.transparent = true; ready.then(() => film.redraw());
     const picture = group(slab(2.9, 1.5, 0.16, 0.16, M.white), at(film, 0, 0, 0.082)), bars = Array.from({ length: 15 }, () => solid(new THREE.CapsuleGeometry(0.052, 0.2, 6, 12), M.amber));
     const track = group(slab(2.9, 0.62, 0.16, 0.16, M.ink), ...bars), loud = icon('volume-high', 1.05, M.amber, 0.24), mute = icon('volume-xmark', 1.05, M.grey, 0.24), root = group(picture, track, loud, mute);
     let wide = true;

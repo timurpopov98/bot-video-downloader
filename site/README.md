@@ -15,7 +15,7 @@ js/kit.js             tools shared by those pictures
 js/shapes.js          turns icons into solid 3D shapes
 js/icons.js           Font Awesome Free icons (CC BY 4.0) as paths
 js/bot.js             the mascot, modelled in code (no 3D model file)
-js/film.js            the paper-crane film used in the demo, painted in code
+js/film.js            the film used in the demo: one shared video and its stills
 js/vendor/            three.js r170 and its SVGLoader (MIT, see LICENSE)
 assets/icon.png       the extension's own icon, from its store page
 assets/bot.webp       picture of the mascot, shown when WebGL is unavailable

@@ -1,4 +1,4 @@
-import { drawFilm } from './film.js';
+import { drawLive, drawStill, ready, seek, warm } from './film.js';
 
 const STORE = 'https://chromewebstore.google.com/detail/bot-video-downloader-%E2%80%94-hl/nibkammgffehkmeicmoacioimoddidpa';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
@@ -33,20 +33,19 @@ function mount() {
   if ($('#ask')) startSearch();
 }
 
-const RUNGS = [['1080p', 214], ['720p', 118], ['540p', 71], ['360p', 38]], FILM = 'Paper crane at dusk';
+const RUNGS = [['1080p', 214], ['720p', 118], ['540p', 71], ['360p', 38]], FILM = 'Into the nebula';
 const LANGS = ['English', 'Español', '日本語', 'Deutsch', 'हिन्दी', 'Français', '한국어', 'Português', 'العربية', 'Italiano', '中文', 'Українська', 'Türkçe', 'ไทย', 'Polski', 'Ελληνικά', 'Tiếng Việt', 'Русский', 'বাংলা', 'Nederlands', 'עברית', 'Svenska', 'தமிழ்', 'Čeština', 'አማርኛ', 'Suomi', 'فارسی', 'Kiswahili', 'ಕನ್ನಡ', 'Magyar'];
 
 /* ---- the playable demo: a browser page with the extension's own window ---- */
 const LADDER = [['1080p', 214, 5.94], ['720p', 118, 3.28], ['540p', 71, 1.97], ['360p', 38, 1.06], ['240p', 19, 0.53], ['144p', 9, 0.25]], LENGTH = 288;
-const LINES = [[4, 9, 'It learned to fly from the wind.'], [12, 17, 'Every fold remembers a hand.'], [21, 27, 'And the lake kept the light for it.']];
+const LINES = [[4, 9, 'The light left long before we did.'], [12, 17, 'Every spark here was once a star.'], [21, 27, 'Keep going. It only looks like the end.']];
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 function startDemo() {
   const popup = $('#popup'), film = $('#film'), g = film.getContext('2d'), scrub = $('#scrub'), player = $('#player');
   const film2 = $('#film2'), g2 = film2.getContext('2d'), stage = $('[data-stage]');
-  let playing = false, found = false, clock = 0, clock2 = 2.6, saved = 0, job = 0, before = 'empty';
-  const paint = () => drawFilm(g, 1280, 720, 2.6 + clock);
-  paint(); drawFilm(g2, 960, 540, clock2);
-  $$('[data-still]').forEach((c) => drawFilm(c.getContext('2d'), c.width, c.height, +c.dataset.still));
+  let playing = false, found = false, clock = 0, saved = 0, job = 0, before = 'empty';
+  const paint = () => drawLive(g, 1280, 720);
+  ready.then(() => { if (!clock) drawStill(g, 1280, 720); drawStill(g2, 960, 540); $$('[data-still]').forEach((c) => drawStill(c.getContext('2d'), c.width, c.height, +c.dataset.still)); });
   $('#rungs').insertAdjacentHTML('beforeend', LADDER.map(([q, mb, rate], i) => `<label><input class="vh" type="radio" name="q" value="${i}" ${i ? '' : 'checked'}><b>${q}</b>${i ? '' : '<small>SOURCE</small>'}<span>${mb} MB</span><i><b style="width:${rate / LADDER[0][2] * 100}%"></b></i><em>${rate.toFixed(2)} Mbps · 24 fps · h264</em></label>`).join(''));
   const pick = () => LADDER[+$('input[name=q]:checked').value];
 
@@ -81,7 +80,7 @@ function startDemo() {
   $('#toggle').addEventListener('click', () => play(!playing));
   film.addEventListener('click', () => play(!playing));
   const show = () => { const v = clock % LENGTH; scrub.value = v; scrub.style.setProperty('--at', `${v / LENGTH * 100}%`); $('#clock').textContent = `${mmss(v)} / ${mmss(LENGTH)}`; const l = LINES.find(([a, b]) => v % 32 >= a && v % 32 < b); $('#line').textContent = l ? l[2] : ''; };
-  scrub.addEventListener('input', () => { clock = +scrub.value; show(); paint(); });
+  scrub.addEventListener('input', () => { clock = +scrub.value; show(); if (!still) seek(clock, (draw) => draw(g, 1280, 720)); });
 
   /* a download, from the button to the shelf */
   function stop() { job++; job = 0; $('#w-line').style.transform = ''; popup.classList.remove('busy'); }
@@ -100,7 +99,7 @@ function startDemo() {
       stop(); saved++; const name = saved > 1 ? `${FILM} (${saved - 1})` : FILM, shelf = $('#shelf'), list = $('#w-list');
       shelf.querySelector('.empty')?.remove(); shelf.insertAdjacentHTML('afterbegin', `<li><canvas width="240" height="135"></canvas><p><b>${name}.mp4</b><span>${q}, ${mb} MB</span></p></li>`);
       list.insertAdjacentHTML('afterbegin', `<div class="w-card w-done"><i><canvas width="240" height="135"></canvas></i><b>${name}</b><p><em>Saved</em>cdn.example.com · ${q} · ${mb} MB · just now</p><div aria-hidden="true"><u>Show file</u><u>Try again</u><u>Report a problem</u><u>Remove</u></div></div>`);
-      [shelf, list].forEach((el) => { drawFilm(el.querySelector('canvas').getContext('2d'), 240, 135, 2.6 + clock); while (el.children.length > 3) el.lastElementChild.remove(); });
+      [shelf, list].forEach((el) => { el.querySelector('canvas').getContext('2d').drawImage(film, 0, 0, 240, 135); while (el.children.length > 3) el.lastElementChild.remove(); });
       $('#w-none').hidden = true; $('#w-earlier').hidden = false; before = 'found'; screen('downloads'); $('#w-left').textContent = 'Saved';
       bot?.act('cheer'); bot?.say('Delivered!');
     })(mine);
@@ -113,7 +112,7 @@ function startDemo() {
     requestAnimationFrame(roll);
     if (odd++ % 2) return;                              // a film needs no more than 30 frames a second
     const dt = Math.min(0.08, Math.max(0, (ms - last) / 1000)), seen = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }; last = ms;
-    if (!still && stage.dataset.step === '2' && seen(film2)) { clock2 += dt; drawFilm(g2, 960, 540, clock2); }
+    if (!still && stage.dataset.step === '2' && seen(film2)) drawLive(g2, 960, 540); else if (!still && seen(film)) warm();
     if (!playing) return;
     clock += dt; show(); if (!still && seen(film)) paint();
   })(last);
