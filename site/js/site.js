@@ -42,7 +42,7 @@ const LINES = [[4, 9, 'It learned to fly from the wind.'], [12, 17, 'Every fold 
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 function startDemo() {
   const popup = $('#popup'), film = $('#film'), g = film.getContext('2d'), scrub = $('#scrub'), player = $('#player');
-  const g2 = $('#film2').getContext('2d'), stage = $('[data-stage]');
+  const film2 = $('#film2'), g2 = film2.getContext('2d'), stage = $('[data-stage]');
   let playing = false, found = false, clock = 0, clock2 = 2.6, saved = 0, job = 0, before = 'empty';
   const paint = () => drawFilm(g, 1280, 720, 2.6 + clock);
   paint(); drawFilm(g2, 960, 540, clock2);
@@ -112,10 +112,10 @@ function startDemo() {
     if (!film.isConnected) return;
     requestAnimationFrame(roll);
     if (odd++ % 2) return;                              // a film needs no more than 30 frames a second
-    const dt = Math.min(0.08, Math.max(0, (ms - last) / 1000)), box = film.getBoundingClientRect(); last = ms;
-    if (!still && stage.dataset.step === '2') { clock2 += dt; drawFilm(g2, 960, 540, clock2); }
+    const dt = Math.min(0.08, Math.max(0, (ms - last) / 1000)), seen = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }; last = ms;
+    if (!still && stage.dataset.step === '2' && seen(film2)) { clock2 += dt; drawFilm(g2, 960, 540, clock2); }
     if (!playing) return;
-    clock += dt; show(); if (!still && box.bottom > 0 && box.top < innerHeight) paint();
+    clock += dt; show(); if (!still && seen(film)) paint();
   })(last);
 }
 

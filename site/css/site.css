@@ -173,10 +173,6 @@ h1:focus{outline:none}
 .gcard:nth-child(3n+1){background:var(--amber)}.gcard:nth-child(3n+2){background:#ffb48a}.gcard:nth-child(3n){background:#dcc9ec}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}.top+.guides .cards{margin-top:0}
 
-/* cards with a small 3D scene */
-.scenes article.mini{padding-top:0}.scenes article.mini .art{height:340px;margin-top:0;margin-bottom:18px}
-.no-art .scenes article.mini{padding-top:28px}.scenes .mini:nth-child(1) .art{background:radial-gradient(circle at 50% 42%,#ffe0a3,var(--amber) 70%)}.scenes .mini:nth-child(2) .art{background:radial-gradient(circle at 50% 42%,#ffd2b5,#ffa978 70%)}.scenes .mini:nth-child(3) .art{background:radial-gradient(circle at 50% 42%,#ece0f6,#cdb4e2 70%)}
-
 /* from the site to the disk */
 .flow .head p{color:#dccbe9}.flow .wrap>.art{width:100%;height:clamp(150px,30vw,360px);margin:24px 0 10px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;text-align:center}.three p{margin:8px auto 0;max-width:30ch;color:#dccbe9}

@@ -6,7 +6,6 @@ import * as THREE from './vendor/three.module.min.js';
 import { icon, slab, solid } from './shapes.js';
 import { studioEnvironment } from './bot.js';
 import { M, PI, actor, at, ball, clamp, ease, group, mix, plastic, pop, print, seg, show, spring, words } from './kit.js';
-import { SETS } from './sets.js';
 import { drawFilm } from './film.js';
 
 /* ---- the pictures ----
@@ -182,7 +181,6 @@ const SCENES = {
     const globe = icon('globe', 1.7, M.orange, 0.4), root = group(globe);
     return { root, wall: -0.32, need: [2.45, 2.45], pose: 0.4, frame(t) { globe.rotation.set(0.12, Math.sin(t * 1.1) * 0.8, 0); globe.position.y = Math.sin(t * 1.6) * 0.04; } };
   },
-  ...SETS,
 };
 
 export async function startArt({ still, flags }) {
@@ -220,7 +218,7 @@ export async function startArt({ still, flags }) {
     a.stage.rotation.set(a.rx, a.ry + (a.kick < 1 ? Math.sin(a.kick * PI * 2) * 0.55 * (1 - a.kick) : 0), 0); a.stage.position.z = k * 0.25; a.stage.scale.setScalar(1 + k * 0.07);
     a.art.frame(a.t, { dt, still, flag: flags[a.canvas.dataset.art] || (() => true) });
     renderer.setViewport(0, MAXH - a.ph, a.pw, a.ph); renderer.setScissor(0, MAXH - a.ph, a.pw, a.ph);
-    back.visible = a.art.wall !== null; back.position.z = a.art.wall || -0.62; a.stage.visible = true; renderer.render(scene, a.camera); a.stage.visible = false;
+    back.position.z = a.art.wall || -0.62; a.stage.visible = true; renderer.render(scene, a.camera); a.stage.visible = false;
     a.g.clearRect(0, 0, a.pw, a.ph); a.g.drawImage(renderer.domElement, 0, 0, a.pw, a.ph, 0, 0, a.pw, a.ph);
   }
 

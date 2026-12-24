@@ -11,7 +11,6 @@ css/site.css          all styling
 js/site.js            menu, demo, search, moving between pages
 js/scene.js           the bot's flight, the service tiles, the video pieces
 js/art.js             the moving 3D pictures inside the cards
-js/sets.js            the small story scenes with the mascot (till, shredder, laptop)
 js/kit.js             tools shared by those pictures
 js/shapes.js          turns icons into solid 3D shapes
 js/icons.js           Font Awesome Free icons (CC BY 4.0) as paths
