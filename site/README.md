@@ -7,7 +7,7 @@ src/layout.html       header, footer and everything around a page
 src/pages/*.html      the content of each page (edit these)
 build.mjs             puts pages into the layout: node build.mjs
 *.html                the finished pages (generated, don't edit by hand)
-sitemap.xml, 404.html  also generated; the address is HOME in build.mjs
+sitemap.xml, robots.txt, 404.html  also generated; the address is HOME in build.mjs
 css/site.css          all styling
 js/site.js            menu, demo, search, moving between pages
 js/scene.js           the bot's flight, the service tiles, the video pieces
