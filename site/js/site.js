@@ -160,7 +160,7 @@ function startSearch() {
    is swapped, so the bot stays in the air and flies over to the next page. */
 const framed = self !== top;                                       // inside a viewer's frame only the #hash may change
 const slugOf = (path) => (path.split('/').pop().replace(/\.html$/, '') || 'index');
-const isPage = (slug) => /^(index|features|how-it-works|guides|faq|guide-[a-z0-9-]+)$/.test(slug);
+const isPage = (slug) => /^(index|features|how-it-works|guides|faq|privacy|guide-[a-z0-9-]+)$/.test(slug);
 let current = $('#main').dataset.page, trip = 0; const store = new Map();
 const load = (slug) => { if (!store.has(slug)) store.set(slug, fetch(`${slug}.html`).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }).catch((e) => { store.delete(slug); throw e; })); return store.get(slug); };
 const jump = (id) => { const el = id && document.getElementById(id); if (el) { if (el.matches('details')) el.open = true; el.scrollIntoView({ behavior: 'instant' }); } else scrollTo({ top: 0, behavior: 'instant' }); };

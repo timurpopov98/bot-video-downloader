@@ -31,8 +31,8 @@ a{color:inherit;text-underline-offset:.2em}p{text-wrap:pretty}
 .bar{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);width:min(1280px,100%);margin:0 auto -72px;height:72px;padding-inline:clamp(20px,4vw,48px);transition:transform .35s cubic-bezier(.2,.9,.3,1)}
 .down .bar:not(:focus-within){transform:translateY(-110%)}
 .bar .btn{min-height:50px;background:var(--ink);box-shadow:0 0 0 2px #fff}
-.brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-height:50px;padding:4px 18px 4px 6px;border-radius:99px;background:#fff;font:700 15px/1 var(--display);letter-spacing:-.03em;text-decoration:none}
-.brand svg{width:40px;height:40px;padding:7px;flex:none;border-radius:99px;background:var(--orange)}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-height:50px;padding:4px 18px 4px 8px;border-radius:99px;background:#fff;font:700 15px/1 var(--display);letter-spacing:-.03em;text-decoration:none}
+.brand img{width:42px;height:42px;flex:none;border-radius:11px}
 .bar nav{display:flex;gap:4px;background:#fff;border-radius:99px;padding:4px}
 .bar nav a{padding:9px 15px;border-radius:99px;text-decoration:none;font-size:15px;font-weight:600}.bar nav a:hover{background:var(--shell)}
 
@@ -234,7 +234,7 @@ footer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margi
   .limits .perch,.end .perch{height:300px}dl div{grid-template-columns:minmax(0,1fr)}.end .perch{order:-1}
 }
 @media(min-width:600px) and (max-width:900px){article{grid-column:span 6!important}.names,.sound{grid-column:1/-1!important}}
-@media(max-width:600px){footer{grid-template-columns:minmax(0,1fr)}.brand{font-size:0;gap:0;padding:4px}.brand svg{width:42px;height:42px}}
+@media(max-width:600px){footer{grid-template-columns:minmax(0,1fr)}.brand{font-size:0;gap:0;padding:0;background:none}.brand img{width:48px;height:48px;border-radius:13px;box-shadow:0 0 0 2px #fff}}
 @media(max-width:359px){h1,.top h1{font-size:30px}h2{font-size:26px}}
 @media(max-width:420px){#w-where{visibility:hidden}.actions .btn{width:100%}.bar .btn{padding:0 15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
