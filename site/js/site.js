@@ -43,28 +43,39 @@ const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart
 function startDemo() {
   const popup = $('#popup'), film = $('#film'), g = film.getContext('2d'), scrub = $('#scrub'), player = $('#player');
   const film2 = $('#film2'), g2 = film2.getContext('2d'), stage = $('[data-stage]');
-  let playing = false, found = false, clock = 0, saved = 0, job = 0, before = 'empty';
+  let playing = false, found = false, clock = 0, saved = 0, job = 0, before = 'empty'; const names = [];
   const paint = () => drawLive(g, 1280, 720);
   ready.then(() => { if (!clock) drawStill(g, 1280, 720); drawStill(g2, 960, 540); $$('[data-still]').forEach((c) => drawStill(c.getContext('2d'), c.width, c.height, +c.dataset.still)); });
-  $('#rungs').insertAdjacentHTML('beforeend', LADDER.map(([q, mb, rate], i) => `<label><input class="vh" type="radio" name="q" value="${i}" ${i ? '' : 'checked'}><b>${q}</b>${i ? '' : '<small>SOURCE</small>'}<span>${mb} MB</span><i><b style="width:${rate / LADDER[0][2] * 100}%"></b></i><em>${rate.toFixed(2)} Mbps · 24 fps · h264</em></label>`).join(''));
-  const pick = () => LADDER[+$('input[name=q]:checked').value];
+  $('#rungs').insertAdjacentHTML('beforeend', LADDER.map(([q, mb, rate], i) => `<label><input class="vh" type="radio" name="q" value="${i}" ${i ? '' : 'checked'}><b>${q}</b>${i ? '' : '<small>source</small>'}<span>${mb} MB</span><i><b style="width:${rate / LADDER[0][2] * 100}%"></b></i><em>${rate.toFixed(2)} Mbps · 24 fps · h264</em></label>`).join(''));
+  const rung = () => +$('input[name=q]:checked').value, sounds = () => $$('#w-sound :checked').length, subs = () => $$('#w-subs :checked').length;
+  const weight = (i) => LADDER[i][1] + Math.max(0, sounds() - 1) * 5;                 // every further soundtrack adds a little
 
   /* the window's screens */
   function screen(name) {
     const old = popup.dataset.screen; if (!['downloads', 'settings'].includes(old)) before = old;
-    popup.dataset.screen = name; $('.w-body').scrollTop = 0;
-    $('#w-back').hidden = !['downloads', 'settings', 'found'].includes(name) || (name === 'found' && !found);
-    $('#w-where').textContent = name === 'settings' ? 'SETTINGS' : ''; foot();
+    popup.dataset.screen = name; $('#w-body').scrollTop = 0;
+    $('#w-back').hidden = ['empty', 'found'].includes(name); $('#w-count').hidden = name !== 'found'; foot();
   }
   function foot() {
-    const name = popup.dataset.screen, [q, mb] = pick(), [left, right] = { empty: ['Nothing yet', ''], found: [`${q} · h264 + with sound`, `≈ ${Math.round(mb * 1.02)} MB`], running: ['Downloading', ''], downloads: ['Downloads', ''], settings: ['Settings', ''] }[name];
+    const name = popup.dataset.screen, i = rung(), [q] = LADDER[i], n = sounds();
+    const words = [`${q} · h264`, subs() && 'Subtitles', n > 1 ? `Sound × ${n}` : n ? $('#w-sound :checked').value : 'no sound'].filter(Boolean).join(' + ');
+    const [left, right] = { empty: ['Nothing yet', ''], found: ['Detection live', 'Found: 1 · Filtered out: 3'], pick: [words, `≈ ${weight(i)} MB`], downloads: [job ? 'Running now' : 'Downloads', ''], settings: ['Settings', '1.0.0'] }[name];
     $('#w-left').textContent = left; $('#w-right').textContent = right; $('#save').textContent = `Download ${q}`;
+    $$('#w-subs label').forEach((l) => { const s = l.querySelector('small'); s.textContent = l.querySelector('input').checked ? 'will be inside the video' : s.dataset.off; });
   }
-  $('#rungs').addEventListener('change', foot);
-  const home = () => job ? 'running' : found ? 'found' : 'empty';
-  $('#w-back').addEventListener('click', () => screen(popup.dataset.screen === 'found' ? 'found' : before === 'empty' ? home() : before === 'running' && !job ? 'found' : before));
+  $('[data-on=pick]').addEventListener('change', foot);
+  const home = () => found ? 'found' : 'empty';
+  $('#w-open').addEventListener('click', () => { screen('pick'); $('#w-back').focus({ preventScroll: true }); });
+  $('#w-back').addEventListener('click', () => screen(popup.dataset.screen === 'pick' || before === 'empty' ? home() : before));
   $('#w-down').addEventListener('click', () => screen(popup.dataset.screen === 'downloads' ? home() : 'downloads'));
   $('#w-gear').addEventListener('click', () => screen(popup.dataset.screen === 'settings' ? home() : 'settings'));
+
+  /* its settings work too */
+  const best = () => +$('#w-best').value, asks = $$('.w-sw', popup);
+  $('#w-theme').addEventListener('change', (e) => popup.classList.toggle('dark', e.target.value === 'dark'));
+  $('#w-best').addEventListener('change', () => { const [q, mb] = LADDER[best()]; $('#w-quick').textContent = `${q} ↓`; $('#w-meta').textContent = `${q} · ${mb} MB`; $$('input[name=q]')[best()].checked = true; });
+  $('#w-inside').addEventListener('change', (e) => $$('#w-subs input').forEach((c) => { c.checked = e.target.value === 'all'; }));
+  asks.forEach((s) => s.addEventListener('click', () => { const on = s.getAttribute('aria-checked') !== 'true'; asks.forEach((x) => x.setAttribute('aria-checked', on)); }));
   function open(on) { popup.hidden = !on; $('#ext').setAttribute('aria-expanded', on); $('#ext').classList.remove('nudge'); }
   $('#ext').addEventListener('click', () => open(popup.hidden));
 
@@ -83,27 +94,31 @@ function startDemo() {
   scrub.addEventListener('input', () => { clock = +scrub.value; show(); if (!still) seek(clock, (draw) => draw(g, 1280, 720)); });
 
   /* a download, from the button to the shelf */
-  function stop() { job++; job = 0; $('#w-line').style.transform = ''; popup.classList.remove('busy'); }
+  function stop() { job = 0; $('#w-now').hidden = true; delete $('#w-down').dataset.n; $('#w-none').hidden = saved > 0; }
   $('#cancel').addEventListener('click', () => { stop(); screen('found'); bot?.act('no'); });
-  $('#save').addEventListener('click', () => {
-    if (job) return; const mine = job = performance.now() || 1, [q, mb] = pick(), took = still ? 1 : 3800, wide = innerWidth > 900;
-    popup.classList.add('busy'); $('#r-name').textContent = `${FILM} ${q}`; screen('running');
+  $('#save').addEventListener('click', () => save(rung()));
+  $('#w-quick').addEventListener('click', () => save(best()));
+  function save(i) {
+    if (job) return screen('downloads');
+    const mine = job = performance.now() || 1, q = LADDER[i][0], mb = weight(i), took = still ? 1 : 3800, wide = innerWidth > 900, title = $('#w-name').value.trim() || FILM;
+    $('#r-name').textContent = title; $('#w-now').hidden = false; $('#w-none').hidden = true; $('#w-down').dataset.n = 1; screen('downloads');
     bot?.visit(popup, { fx: wide ? 0.98 : 0.86, fy: wide ? 0.98 : 1, h: wide ? 190 : 120, turn: -0.5, seconds: 2.6 });
     setTimeout(() => film.isConnected && job === mine && bot?.visit($('.shelf'), { fx: wide ? 0.72 : 0.84, fy: 0.3, h: wide ? 170 : 110, turn: -0.3, seconds: 2.6 }), 2600);
     (function tick(now) {
       if (!film.isConnected || job !== mine) return;
-      const p = Math.min(1, Math.max(0, (now - mine) / took)), done = mb * p;
-      $('#r-bar').style.transform = $('#w-line').style.transform = `scaleX(${p})`;
-      $('#r-left').textContent = `${Math.round(p * 100)}%  ${Math.round(done)} of ${mb} MB`; $('#r-speed').textContent = `${(mb / 3.8 * (0.9 + 0.1 * Math.sin(now / 260))).toFixed(1)} MB/s`; $('#w-right').textContent = popup.dataset.screen === 'running' ? `${Math.round(done)} MB` : '';
+      const p = Math.min(1, Math.max(0, (now - mine) / took)), speed = mb / 3.8 * (0.9 + 0.1 * Math.sin(now / 260));
+      $('#r-bar').style.width = `${p * 100}%`; $('#r-part').textContent = `${Math.round(p * 100)}%`; $('#r-done').textContent = `${Math.round(mb * p)} MB`;
+      $('#r-speed').textContent = `${Math.round(speed)} MB/s · 0:0${Math.ceil((1 - p) * 3.8)} left`; if (popup.dataset.screen === 'downloads') $('#w-right').textContent = `${Math.round(speed)} MB/s`;
       if (p < 1) return requestAnimationFrame(tick);
-      stop(); saved++; const name = saved > 1 ? `${FILM} (${saved - 1})` : FILM, shelf = $('#shelf'), list = $('#w-list');
-      shelf.querySelector('.empty')?.remove(); shelf.insertAdjacentHTML('afterbegin', `<li><canvas width="240" height="135"></canvas><p><b>${name}.mp4</b><span>${q}, ${mb} MB</span></p></li>`);
-      list.insertAdjacentHTML('afterbegin', `<div class="w-card w-done"><i><canvas width="240" height="135"></canvas></i><b>${name}</b><p><em>Saved</em>cdn.example.com · ${q} · ${mb} MB · just now</p><div aria-hidden="true"><u>Show file</u><u>Try again</u><u>Report a problem</u><u>Remove</u></div></div>`);
+      saved++; stop(); const twins = names.filter((n) => n === title).length, name = twins ? `${title} (${twins})` : title, shelf = $('#shelf'), list = $('#w-list'); names.push(title);
+      const li = Object.assign(document.createElement('li'), { innerHTML: `<canvas width="240" height="135"></canvas><p><b></b><span>${q}, ${mb} MB</span></p>` }); li.querySelector('b').textContent = `${name}.mp4`;
+      const row = Object.assign(document.createElement('div'), { className: 'w-done', innerHTML: `<i class="w-thumb"><canvas width="240" height="135"></canvas></i><b></b><p><em>Saved</em>example.com · ${q} · ${mb} MB · just now</p><div aria-hidden="true"><u>Show file</u><u>Open</u><u>Try again</u><u>Delete the file</u></div>` }); row.querySelector('b').textContent = name;
+      shelf.querySelector('.empty')?.remove(); shelf.prepend(li); list.prepend(row);
       [shelf, list].forEach((el) => { el.querySelector('canvas').getContext('2d').drawImage(film, 0, 0, 240, 135); while (el.children.length > 3) el.lastElementChild.remove(); });
-      $('#w-none').hidden = true; $('#w-earlier').hidden = false; before = 'found'; screen('downloads'); $('#w-left').textContent = 'Saved';
+      $('#w-earlier').hidden = false; before = 'found'; screen('downloads'); $('#w-left').textContent = 'Saved';
       bot?.act('cheer'); bot?.say('Delivered!');
     })(mine);
-  });
+  }
   screen('empty'); show();
 
   let last = performance.now(), odd = 0;

@@ -40,7 +40,7 @@ export function createBot() {
   /* ---- body ---- */
   const profile = spline([[0.2, 0.02], [0.255, -0.03], [0.302, -0.14], [0.332, -0.29], [0.31, -0.41], [0.235, -0.51], [0.12, -0.575], [0.001, -0.595]], 48);
   const body = mesh(new THREE.LatheGeometry(profile, 64), shell, rig); body.scale.z = 0.93;
-  mesh(new THREE.CylinderGeometry(0.205, 0.235, 0.07, 48), dark, rig, 0, 0.012, 0).scale.z = 0.93;
+  mesh(new THREE.CylinderGeometry(0.205, 0.247, 0.07, 64), dark, rig, 0, 0.012, 0).scale.z = 0.93;
   const radiusAt = (y) => {
     for (let i = 1; i < profile.length; i++) if (profile[i].y <= y) {
       const a = profile[i - 1], b = profile[i]; return a.x + (b.x - a.x) * ((y - a.y) / (b.y - a.y || 1));
