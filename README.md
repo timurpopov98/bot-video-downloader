@@ -1,3 +1,7 @@
+> **The current website is in [`site/`](site/README.md).** The files at the root and in `v2/`
+> are earlier versions. Don't publish them: they say the extension works with YouTube, and
+> it doesn't.
+
 # Bot Video Downloader — Landing Page
 
 Marketing landing page for the **Bot Video Downloader** Chrome extension.
