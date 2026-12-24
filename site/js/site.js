@@ -59,7 +59,7 @@ function startDemo() {
   function foot() {
     const name = popup.dataset.screen, i = rung(), [q] = LADDER[i], n = sounds();
     const words = [`${q} · h264`, subs() && 'Subtitles', n > 1 ? `Sound × ${n}` : n ? $('#w-sound :checked').value : 'no sound'].filter(Boolean).join(' + ');
-    const [left, right] = { empty: ['Nothing yet', ''], found: ['Detection live', 'Found: 1 · Filtered out: 3'], pick: [words, `≈ ${weight(i)} MB`], downloads: [job ? 'Running now' : 'Downloads', ''], settings: ['Settings', '1.0.0'] }[name];
+    const [left, right] = { empty: ['Nothing yet', ''], found: ['Detection live', 'Found: 1 · Filtered out: 3'], pick: [words, `≈ ${weight(i)} MB`], downloads: [job ? 'Running now' : 'Downloads', ''], settings: ['Settings', '1.0.1'] }[name];
     $('#w-left').textContent = left; $('#w-right').textContent = right; $('#save').textContent = `Download ${q}`;
     $$('#w-subs label').forEach((l) => { const s = l.querySelector('small'); s.textContent = l.querySelector('input').checked ? 'will be inside the video' : s.dataset.off; });
   }
@@ -72,7 +72,7 @@ function startDemo() {
 
   /* its settings work too */
   const best = () => +$('#w-best').value, asks = $$('.w-sw', popup);
-  $('#w-theme').addEventListener('change', (e) => popup.classList.toggle('dark', e.target.value === 'dark'));
+  $('#w-theme').addEventListener('change', (e) => popup.classList.toggle('light', e.target.value === 'light'));
   $('#w-best').addEventListener('change', () => { const [q, mb] = LADDER[best()]; $('#w-quick').textContent = `${q} ↓`; $('#w-meta').textContent = `${q} · ${mb} MB`; $$('input[name=q]')[best()].checked = true; });
   $('#w-inside').addEventListener('change', (e) => $$('#w-subs input').forEach((c) => { c.checked = e.target.value === 'all'; }));
   asks.forEach((s) => s.addEventListener('click', () => { const on = s.getAttribute('aria-checked') !== 'true'; asks.forEach((x) => x.setAttribute('aria-checked', on)); }));
