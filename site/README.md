@@ -11,11 +11,14 @@ css/site.css          all styling
 js/site.js            menu, demo, search, moving between pages
 js/scene.js           the bot's flight, the service tiles, the video pieces
 js/art.js             the moving 3D pictures inside the cards
+js/sets.js            the small story scenes with the mascot (till, shredder, laptop)
+js/kit.js             tools shared by those pictures
 js/shapes.js          turns icons into solid 3D shapes
 js/icons.js           Font Awesome Free icons (CC BY 4.0) as paths
 js/bot.js             the mascot, modelled in code (no 3D model file)
-js/film.js            the small paper-crane film used in the demo
+js/film.js            the paper-crane film used in the demo, painted in code
 js/vendor/            three.js r170 and its SVGLoader (MIT, see LICENSE)
+assets/icon.png       the extension's own icon, from its store page
 assets/bot.webp       picture of the mascot, shown when WebGL is unavailable
 ```
 

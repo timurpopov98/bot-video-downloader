@@ -5,40 +5,9 @@
 import * as THREE from './vendor/three.module.min.js';
 import { icon, slab, solid } from './shapes.js';
 import { studioEnvironment } from './bot.js';
+import { M, PI, actor, at, ball, clamp, ease, group, mix, plastic, pop, print, seg, show, spring, words } from './kit.js';
+import { SETS } from './sets.js';
 import { drawFilm } from './film.js';
-
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const ease = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
-const seg = (t, a, b) => ease((t - a) / (b - a));
-const spring = (t) => t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(2, -9 * t) * Math.cos(t * 13);   // overshoots, then settles
-const pop = (t, a, b, len = 0.7) => spring((t - a) / len) * (1 - seg(t, b, b + 0.3));          // in at a, out at b
-const mix = (a, b, t) => a + (b - a) * t;
-const PI = Math.PI;
-
-/* ---- materials and shapes ---- */
-const plastic = (color, more) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.38, clearcoat: 0.6, clearcoatRoughness: 0.25, ...more });
-const M = {
-  white: plastic(0xf6f3f8), ink: plastic(0x1d1220), orange: plastic(0xff6b1a), amber: plastic(0xffc046),
-  rose: plastic(0xe2476b), plum: plastic(0x6a2f9e), grey: plastic(0x75697b), peach: plastic(0xffa36b),
-};
-const ball = (r, mat) => solid(new THREE.SphereGeometry(r, 32, 24), mat);
-const at = (o, x, y, z = 0) => { o.position.set(x, y, z); return o; };
-const group = (...kids) => { const g = new THREE.Group(); g.add(...kids); return g; };
-const show = (o, s) => { o.visible = s > 0.004; o.scale.setScalar(Math.max(0.001, s)); };
-/* flat printing on a slab */
-function print(w, h, draw, res = 260) {
-  const c = document.createElement('canvas'); c.width = w * res; c.height = h * res;
-  const g = c.getContext('2d'), map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map, transparent: true, roughness: 0.55 }));
-  m.receiveShadow = true;
-  m.redraw = (...a) => { g.clearRect(0, 0, c.width, c.height); draw(g, c.width, c.height, ...a); map.needsUpdate = true; };
-  m.redraw(); return m;
-}
-const words = (text, color, weight = 600) => (g, w, h) => {
-  g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle'; let s = h * 0.62;
-  do { g.font = `${weight} ${s}px Unbounded, system-ui, sans-serif`; s -= 2; } while (g.measureText(text).width > w * 0.96 && s > 8);
-  g.fillText(text, w / 2, h * 0.53);
-};
 
 /* ---- the pictures ----
    Each returns { root, need: [w, h] the space it fills, pose: the second shown when motion is off,
@@ -192,22 +161,20 @@ const SCENES = {
   },
   /* pieces travel from the site to the bot, and one film travels on to the disk */
   flow() {
-    const site = icon('globe', 1.35, M.white, 0.34), disk = icon('hard-drive', 1.3, M.white, 0.46), glow = new THREE.MeshBasicMaterial({ color: 0xffc77d });
-    const eye = (x) => { const e = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.13, 6, 14), glow); return at(e, x, 0, 0.36); }, eyes = [eye(-0.24), eye(0.24)];
-    const ear = (s) => { const e = solid(new THREE.ConeGeometry(0.25, 0.5, 32), M.white); e.scale.z = 0.5; e.rotation.z = -s * 0.3; return at(e, s * 0.42, 0.62); };
-    const head = group(slab(1.5, 1.15, 0.5, 0.45, M.white), at(slab(1.24, 0.86, 0.12, 0.34, M.ink), 0, -0.02, 0.27), ...eyes, ear(-1), ear(1));
-    const dots = Array.from({ length: 18 }, () => ball(0.045, M.amber)), mats = [M.orange, M.rose, M.amber, M.white], bits = Array.from({ length: 7 }, (_, i) => slab(0.26, 0.26, 0.14, 0.07, mats[i % 4])), film = icon('film', 0.62, M.orange, 0.18);
-    let X = 2.6; const root = group(at(site, -X, 0), head, at(disk, X, 0), ...dots, ...bits, film);
+    const site = icon('globe', 1.35, M.white, 0.34), disk = icon('hard-drive', 1.3, M.white, 0.46), me = actor(1.42, [[0.1, 'point'], [3.35, 'cheer']], 5);
+    const dots = Array.from({ length: 10 }, () => ball(0.045, M.amber)), mats = [M.orange, M.rose, M.amber, M.white], bits = Array.from({ length: 9 }, (_, i) => slab(0.24, 0.24, 0.13, 0.06, mats[i % 4])), film = icon('film', 0.62, M.orange, 0.18);
+    let X = 2.6; const root = group(at(site, -X, 0), me.root, at(disk, X, 0), ...dots, ...bits, film);
     return {
-      root, need: [7, 2.5], pose: 2.2,
-      layout(w, h, W) { X = Math.max(2.45, W / 3); site.position.x = -X; disk.position.x = X; dots.forEach((d, i) => at(d, (i < 9 ? -1 : 1) * mix(1.02, X - 0.92, (i % 9) / 8), 0, -0.1)); },
-      frame(t) {
-        const p = t % 4, chew = p < 2.2 ? Math.abs(Math.sin(t * 9)) * 0.035 : 0, out = clamp((p - 2.3) / 1.2), land = Math.sin(clamp((p - 3.45) / 0.4) * PI);
+      root, need: [7, 2.75], pose: 1.4,
+      layout(w, h, W) { X = Math.max(2.6, W / 3); site.position.x = -X; disk.position.x = X; dots.forEach((d, i) => at(d, (i < 5 ? -1 : 1) * mix(1.12, X - 0.95, (i % 5) / 4), -0.1, -0.1)); },
+      frame(t, api) {
+        const p = t % 5, eat = p < 2.6 ? Math.abs(Math.sin(t * 8)) * 0.02 : 0, out = clamp((p - 2.6) / 1.1), land = Math.sin(clamp((p - 3.65) / 0.4) * PI);
         site.rotation.set(0.1, Math.sin(t * 0.9) * 0.75, 0); disk.rotation.set(0.12, -0.25 + Math.sin(t * 0.7) * 0.12, 0); disk.scale.set(1 + land * 0.08, 1 - land * 0.08, 1);
-        head.position.y = Math.sin(t * 1.6) * 0.05 - 0.08; head.rotation.set(0, Math.sin(t * 0.8) * 0.25, 0); head.scale.set(1 + chew, 1 - chew, 1);
-        const blink = t % 3.3 < 0.13 ? 0.1 : 1; eyes.forEach((e) => { e.scale.y = blink; });
-        bits.forEach((b, i) => { const q = clamp((p - i * 0.2) / 1.05); b.visible = q > 0 && q < 1; at(b, mix(-X + 0.35, -0.35, ease(q)), Math.sin(q * PI) * (0.35 + (i % 3) * 0.16) * (i % 2 ? 1 : -0.7), 0.42 - q * 0.6); b.rotation.set(t * 3 + i, t * 2 + i, 0); b.scale.setScalar(Math.sin(clamp(q * 1.05) * PI) * 0.4 + 0.75); });
-        film.visible = out > 0 && out < 1; at(film, mix(0.5, X - 0.1, ease(out)), Math.sin(out * PI) * 0.55, 0.35); film.rotation.set(0, out * PI * 2, 0); film.scale.setScalar(Math.max(0.05, Math.min(1, out * 5, (1 - out) * 6)));
+        me.root.position.set(0, 0.02 + Math.sin(t * 1.6) * 0.05, 0); me.root.scale.set(1 + eat, 1 - eat, 1 + eat);
+        me.frame(t, api, { x: p < 2.4 ? -0.9 : p < 4.4 ? 0.9 : 0, y: 0.1, yaw: p < 2.4 ? -0.18 : 0.16 });
+        /* pieces go in at the download arrow on the chest */
+        bits.forEach((b, i) => { const v = clamp((p - i * 0.2) / 1.05); b.visible = v > 0 && v < 1; at(b, mix(-X + 0.35, 0, ease(v)), mix(0, -0.32, ease(v)) + Math.sin(v * PI) * (0.4 + (i % 3) * 0.16) * (i % 2 ? 1 : -0.35), 0.5 + Math.sin(v * PI) * 0.25 - v * 0.1); b.rotation.set(t * 3 + i, t * 2 + i, 0); b.scale.setScalar(Math.min(1, v * 6, (1 - v) * 4)); });
+        film.visible = out > 0 && out < 1; at(film, mix(0, X - 0.1, ease(out)), mix(-0.3, 0, out) + Math.sin(out * PI) * 0.6, 0.62 - out * 0.2); film.rotation.set(0, out * PI * 2, 0); film.scale.setScalar(Math.max(0.05, Math.min(1, out * 5, (1 - out) * 6)));
       },
     };
   },
@@ -215,6 +182,7 @@ const SCENES = {
     const globe = icon('globe', 1.7, M.orange, 0.4), root = group(globe);
     return { root, wall: -0.32, need: [2.45, 2.45], pose: 0.4, frame(t) { globe.rotation.set(0.12, Math.sin(t * 1.1) * 0.8, 0); globe.position.y = Math.sin(t * 1.6) * 0.04; } };
   },
+  ...SETS,
 };
 
 export async function startArt({ still, flags }) {
@@ -252,7 +220,7 @@ export async function startArt({ still, flags }) {
     a.stage.rotation.set(a.rx, a.ry + (a.kick < 1 ? Math.sin(a.kick * PI * 2) * 0.55 * (1 - a.kick) : 0), 0); a.stage.position.z = k * 0.25; a.stage.scale.setScalar(1 + k * 0.07);
     a.art.frame(a.t, { dt, still, flag: flags[a.canvas.dataset.art] || (() => true) });
     renderer.setViewport(0, MAXH - a.ph, a.pw, a.ph); renderer.setScissor(0, MAXH - a.ph, a.pw, a.ph);
-    back.position.z = a.art.wall || -0.62; a.stage.visible = true; renderer.render(scene, a.camera); a.stage.visible = false;
+    back.visible = a.art.wall !== null; back.position.z = a.art.wall || -0.62; a.stage.visible = true; renderer.render(scene, a.camera); a.stage.visible = false;
     a.g.clearRect(0, 0, a.pw, a.ph); a.g.drawImage(renderer.domElement, 0, 0, a.pw, a.ph, 0, 0, a.pw, a.ph);
   }
 
@@ -270,7 +238,7 @@ export async function startArt({ still, flags }) {
   };
   const known = new Set();
   function scan() {                                         // forget pictures that left the page, find the new ones
-    known.forEach((c) => { if (c.isConnected) return; known.delete(c); seen.delete(c); watch.unobserve(c); const a = live.get(c); if (a) scene.remove(a.stage); live.delete(c); });
+    known.forEach((c) => { if (c.isConnected) return; known.delete(c); seen.delete(c); watch.unobserve(c); const a = live.get(c); if (a) { scene.remove(a.stage); a.stage.traverse((o) => { o.geometry?.dispose(); o.material?.map?.dispose(); }); } live.delete(c); });
     document.querySelectorAll('[data-art]').forEach((c) => { if (!known.has(c)) { known.add(c); bind(c); } });
   }
   scan();

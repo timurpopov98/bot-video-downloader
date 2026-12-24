@@ -36,58 +36,86 @@ function mount() {
 const RUNGS = [['1080p', 214], ['720p', 118], ['540p', 71], ['360p', 38]], FILM = 'Paper crane at dusk';
 const LANGS = ['English', 'Español', '日本語', 'Deutsch', 'हिन्दी', 'Français', '한국어', 'Português', 'العربية', 'Italiano', '中文', 'Українська', 'Türkçe', 'ไทย', 'Polski', 'Ελληνικά', 'Tiếng Việt', 'Русский', 'বাংলা', 'Nederlands', 'עברית', 'Svenska', 'தமிழ்', 'Čeština', 'አማርኛ', 'Suomi', 'فارسی', 'Kiswahili', 'ಕನ್ನಡ', 'Magyar'];
 
-/* ---- the playable demo and the finished film ---- */
+/* ---- the playable demo: a browser page with the extension's own window ---- */
+const LADDER = [['1080p', 214, 5.94], ['720p', 118, 3.28], ['540p', 71, 1.97], ['360p', 38, 1.06], ['240p', 19, 0.53], ['144p', 9, 0.25]], LENGTH = 288;
+const LINES = [[4, 9, 'It learned to fly from the wind.'], [12, 17, 'Every fold remembers a hand.'], [21, 27, 'And the lake kept the light for it.']];
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 function startDemo() {
-  const popup = $('#popup'), hint = $('#hint'), film = $('#film'), g = film.getContext('2d');
+  const popup = $('#popup'), film = $('#film'), g = film.getContext('2d'), scrub = $('#scrub'), player = $('#player');
   const g2 = $('#film2').getContext('2d'), stage = $('[data-stage]');
-  let playing = false, clock = 2.6, clock2 = 2.6, saved = 0, busy = false;
-  drawFilm(g, 960, 540, clock); drawFilm(g2, 960, 540, clock2);
-  $('#rungs').insertAdjacentHTML('beforeend', RUNGS.map(([q, mb], i) => `<label><input type="radio" name="q" value="${i}" ${i ? '' : 'checked'}><b>${q}</b><span>${mb} MB</span></label>`).join(''));
-  function setState(state, text) { popup.dataset.state = state; hint.textContent = text; }
-  function openPopup() {
-    if (!playing) { setState('idle', 'Press play first, so the page shows what it has.'); bot?.act('no'); return; }
-    $('#ext').setAttribute('aria-expanded', 'true');
-    setState('found', 'Found on this page');
-  }
-  $('#play').addEventListener('click', () => {
-    playing = true; $('.player').classList.add('playing'); $('#badge').hidden = false;
-    setState('idle', 'Found one. Open the extension.'); $('#ext').classList.add('nudge');
-    bot?.say('Found one!'); bot?.act('cheer');
-    if (still) openPopup();
-  });
-  $('#ext').addEventListener('click', () => { $('#ext').classList.remove('nudge'); openPopup(); });
-  $('#save').addEventListener('click', () => {
-    if (busy) return; busy = true;
-    const [q, mb] = RUNGS[+$('input[name=q]:checked').value], subs = $('#subs').checked, bar = $('#meter');
-    const took = still ? 1 : 2300, start = performance.now();
-    $('#save').hidden = true; bar.hidden = false; setState('saving', `Saving ${q}`);
-    const wide = innerWidth > 900;
-    bot?.visit(popup, { fx: wide ? 0.98 : 0.86, fy: wide ? 0.98 : 1, h: wide ? 190 : 120, turn: -0.5, seconds: 1.5 });
-    setTimeout(() => film.isConnected && bot?.visit($('.shelf'), { fx: wide ? 0.72 : 0.84, fy: 0.3, h: wide ? 170 : 110, turn: -0.3, seconds: 2.2 }), 1500);
-    (function tick(now) {
-      const p = Math.min(1, (now - start) / took);
-      bar.firstElementChild.style.transform = `scaleX(${p})`;
-      hint.textContent = p < 1 ? `Saving ${q}, ${Math.round(mb * p)} of ${mb} MB` : 'Saved';
-      if (!film.isConnected) return;
-      if (p < 1) return requestAnimationFrame(tick);
-      const shelf = $('#shelf'); shelf.querySelector('.empty')?.remove(); saved++;
-      const name = saved > 1 ? `${FILM} (${saved - 1})` : FILM;
-      shelf.insertAdjacentHTML('afterbegin', `<li><b>${name}.mp4</b><span>${q}, ${mb} MB</span></li>` + (subs ? `<li><b>${name}.srt</b><span>Subtitles</span></li>` : ''));
-      while (shelf.children.length > 4) shelf.lastElementChild.remove();
-      popup.dataset.state = 'found'; $('#save').hidden = false; $('#save').textContent = 'Download again'; bar.hidden = true; busy = false;
-      bot?.act('cheer'); bot?.say('Delivered!');
-    })(start);
-  });
+  let playing = false, found = false, clock = 0, clock2 = 2.6, saved = 0, job = 0, before = 'empty';
+  const paint = () => drawFilm(g, 1280, 720, 2.6 + clock);
+  paint(); drawFilm(g2, 960, 540, clock2);
+  $$('[data-still]').forEach((c) => drawFilm(c.getContext('2d'), c.width, c.height, +c.dataset.still));
+  $('#rungs').insertAdjacentHTML('beforeend', LADDER.map(([q, mb, rate], i) => `<label><input class="vh" type="radio" name="q" value="${i}" ${i ? '' : 'checked'}><b>${q}</b>${i ? '' : '<small>SOURCE</small>'}<span>${mb} MB</span><i><b style="width:${rate / LADDER[0][2] * 100}%"></b></i><em>${rate.toFixed(2)} Mbps · 24 fps · h264</em></label>`).join(''));
+  const pick = () => LADDER[+$('input[name=q]:checked').value];
 
-  let last = performance.now();
+  /* the window's screens */
+  function screen(name) {
+    const old = popup.dataset.screen; if (!['downloads', 'settings'].includes(old)) before = old;
+    popup.dataset.screen = name; $('.w-body').scrollTop = 0;
+    $('#w-back').hidden = !['downloads', 'settings', 'found'].includes(name) || (name === 'found' && !found);
+    $('#w-where').textContent = name === 'settings' ? 'SETTINGS' : ''; foot();
+  }
+  function foot() {
+    const name = popup.dataset.screen, [q, mb] = pick(), [left, right] = { empty: ['Nothing yet', ''], found: [`${q} · h264 + with sound`, `≈ ${Math.round(mb * 1.02)} MB`], running: ['Downloading', ''], downloads: ['Downloads', ''], settings: ['Settings', ''] }[name];
+    $('#w-left').textContent = left; $('#w-right').textContent = right; $('#save').textContent = `Download ${q}`;
+  }
+  $('#rungs').addEventListener('change', foot);
+  const home = () => job ? 'running' : found ? 'found' : 'empty';
+  $('#w-back').addEventListener('click', () => screen(popup.dataset.screen === 'found' ? 'found' : before === 'empty' ? home() : before === 'running' && !job ? 'found' : before));
+  $('#w-down').addEventListener('click', () => screen(popup.dataset.screen === 'downloads' ? home() : 'downloads'));
+  $('#w-gear').addEventListener('click', () => screen(popup.dataset.screen === 'settings' ? home() : 'settings'));
+  function open(on) { popup.hidden = !on; $('#ext').setAttribute('aria-expanded', on); $('#ext').classList.remove('nudge'); }
+  $('#ext').addEventListener('click', () => open(popup.hidden));
+
+  /* the player */
+  function play(on) {
+    playing = on; player.classList.toggle('playing', on); player.classList.add('started'); $('#toggle').setAttribute('aria-label', on ? 'Pause' : 'Play');
+    if (!on || found) return;
+    found = true; $('#badge').hidden = false; $('#ext').classList.add('nudge');
+    bot?.say('Found one!'); bot?.act('cheer');
+    setTimeout(() => { if (film.isConnected && popup.dataset.screen === 'empty') { screen('found'); if (innerWidth <= 900 && !popup.hidden) popup.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' }); } $('#ext')?.classList.remove('nudge'); }, still ? 0 : 650);
+  }
+  $('#play').addEventListener('click', () => { play(true); $('#toggle').focus({ preventScroll: true }); });
+  $('#toggle').addEventListener('click', () => play(!playing));
+  film.addEventListener('click', () => play(!playing));
+  const show = () => { const v = clock % LENGTH; scrub.value = v; scrub.style.setProperty('--at', `${v / LENGTH * 100}%`); $('#clock').textContent = `${mmss(v)} / ${mmss(LENGTH)}`; const l = LINES.find(([a, b]) => v % 32 >= a && v % 32 < b); $('#line').textContent = l ? l[2] : ''; };
+  scrub.addEventListener('input', () => { clock = +scrub.value; show(); paint(); });
+
+  /* a download, from the button to the shelf */
+  function stop() { job++; job = 0; $('#w-line').style.transform = ''; popup.classList.remove('busy'); }
+  $('#cancel').addEventListener('click', () => { stop(); screen('found'); bot?.act('no'); });
+  $('#save').addEventListener('click', () => {
+    if (job) return; const mine = job = performance.now() || 1, [q, mb] = pick(), took = still ? 1 : 3800, wide = innerWidth > 900;
+    popup.classList.add('busy'); $('#r-name').textContent = `${FILM} ${q}`; screen('running');
+    bot?.visit(popup, { fx: wide ? 0.98 : 0.86, fy: wide ? 0.98 : 1, h: wide ? 190 : 120, turn: -0.5, seconds: 2.6 });
+    setTimeout(() => film.isConnected && job === mine && bot?.visit($('.shelf'), { fx: wide ? 0.72 : 0.84, fy: 0.3, h: wide ? 170 : 110, turn: -0.3, seconds: 2.6 }), 2600);
+    (function tick(now) {
+      if (!film.isConnected || job !== mine) return;
+      const p = Math.min(1, Math.max(0, (now - mine) / took)), done = mb * p;
+      $('#r-bar').style.transform = $('#w-line').style.transform = `scaleX(${p})`;
+      $('#r-left').textContent = `${Math.round(p * 100)}%  ${Math.round(done)} of ${mb} MB`; $('#r-speed').textContent = `${(mb / 3.8 * (0.9 + 0.1 * Math.sin(now / 260))).toFixed(1)} MB/s`; $('#w-right').textContent = popup.dataset.screen === 'running' ? `${Math.round(done)} MB` : '';
+      if (p < 1) return requestAnimationFrame(tick);
+      stop(); saved++; const name = saved > 1 ? `${FILM} (${saved - 1})` : FILM, shelf = $('#shelf'), list = $('#w-list');
+      shelf.querySelector('.empty')?.remove(); shelf.insertAdjacentHTML('afterbegin', `<li><canvas width="240" height="135"></canvas><p><b>${name}.mp4</b><span>${q}, ${mb} MB</span></p></li>`);
+      list.insertAdjacentHTML('afterbegin', `<div class="w-card w-done"><i><canvas width="240" height="135"></canvas></i><b>${name}</b><p><em>Saved</em>cdn.example.com · ${q} · ${mb} MB · just now</p><div aria-hidden="true"><u>Show file</u><u>Try again</u><u>Report a problem</u><u>Remove</u></div></div>`);
+      [shelf, list].forEach((el) => { drawFilm(el.querySelector('canvas').getContext('2d'), 240, 135, 2.6 + clock); while (el.children.length > 3) el.lastElementChild.remove(); });
+      $('#w-none').hidden = true; $('#w-earlier').hidden = false; before = 'found'; screen('downloads'); $('#w-left').textContent = 'Saved';
+      bot?.act('cheer'); bot?.say('Delivered!');
+    })(mine);
+  });
+  screen('empty'); show();
+
+  let last = performance.now(), odd = 0;
   (function roll(ms) {
     if (!film.isConnected) return;
     requestAnimationFrame(roll);
-    const dt = Math.min(0.05, Math.max(0, (ms - last) / 1000)), box = film.getBoundingClientRect(); last = ms;
-    if (still) return;
-    if (stage.dataset.step === '2') { clock2 += dt; drawFilm(g2, 960, 540, clock2); }
-    if (!playing || box.bottom < 0 || box.top > innerHeight) return;
-    clock += dt; drawFilm(g, 960, 540, clock); $('#scrub').style.transform = `scaleX(${(clock - 2.6) / 30 % 1})`;
+    if (odd++ % 2) return;                              // a film needs no more than 30 frames a second
+    const dt = Math.min(0.08, Math.max(0, (ms - last) / 1000)), box = film.getBoundingClientRect(); last = ms;
+    if (!still && stage.dataset.step === '2') { clock2 += dt; drawFilm(g2, 960, 540, clock2); }
+    if (!playing) return;
+    clock += dt; show(); if (!still && box.bottom > 0 && box.top < innerHeight) paint();
   })(last);
 }
 
