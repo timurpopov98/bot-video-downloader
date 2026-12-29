@@ -3,6 +3,18 @@
 Что&nbsp;нового
 = Every version, newest first. Chrome updates the extension by itself.
 Все версии, начиная с последней. Chrome обновляет расширение сам.
+= Version&nbsp;1.0.5
+Версия&nbsp;1.0.5
+= More voice-overs get their names.
+Больше озвучек со своими именами.
+= Voices are named on more players
+Озвучки подписаны в большем числе плееров
+= He now reads menus that stay closed, lists with no label, and players built into another page.
+Теперь он читает закрытые меню, списки без подписи и плееры, встроенные в другую страницу.
+= One video, several voices
+Одно видео, несколько озвучек
+= Some videos carry every voice inside. The row shows the one you’re listening to, and that’s the one saved. <a href="guide-voice-overs.html">How to choose</a>
+Бывает, что все озвучки лежат в одном видео. В строке видна та, которую вы слушаете, и сохранится тоже она. <a href="guide-voice-overs.html">Как выбрать</a>
 = Version&nbsp;1.0.4
 Версия&nbsp;1.0.4
 = You can tell the voices apart.
