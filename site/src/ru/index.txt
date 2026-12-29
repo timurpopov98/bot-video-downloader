@@ -114,7 +114,7 @@ Slow Light Films, 12 480 просмотров
 = The quality saved by the button in the list. Open a video to choose another one.
 Его сохраняет кнопка в списке. Чтобы взять другое, откройте видео.
 = Best available
-Наилучшее доступное
+Лучшее
 = Up to 720p
 До 720p
 = Up to 360p

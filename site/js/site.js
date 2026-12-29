@@ -61,7 +61,7 @@ function startDemo() {
   function foot() {
     const name = popup.dataset.screen, i = rung(), [q] = LADDER[i], n = sounds();
     const words = [`${q} · h264`, subs() && t('Subtitles'), n > 1 ? `${t('Sound')} × ${n}` : n ? $('#w-sound :checked').value : t('no sound')].filter(Boolean).join(' + ');
-    const [left, right] = { empty: [t('Nothing yet'), ''], found: [t('Detection live'), t('Found: 1 · Filtered out: 3')], pick: [words, `≈ ${weight(i)} ${t('MB')}`], downloads: [t(job ? 'Running now' : 'Downloads'), ''], settings: [t('Settings'), '1.0.3'] }[name];
+    const [left, right] = { empty: [t('Nothing yet'), ''], found: [t('Detection live'), t('Found: 1 · Filtered out: 3')], pick: [words, `≈ ${weight(i)} ${t('MB')}`], downloads: [t(job ? 'Running now' : 'Downloads'), ''], settings: [t('Settings'), '1.0.4'] }[name];
     $('#w-left').textContent = left; $('#w-right').textContent = right; $('#save').textContent = `${t('Download')} ${q}`;
     $$('#w-subs label').forEach((l) => { const s = l.querySelector('small'); s.textContent = l.querySelector('input').checked ? t('will be inside the video') : s.dataset.off; });
   }

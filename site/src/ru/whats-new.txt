@@ -1,8 +1,24 @@
-{"title": "Что нового | Bot Video Downloader", "description": "Что изменилось в каждой версии Bot Video Downloader: озвучки, MP3, превью, имена файлов и другое в 1.0.3."}
+{"title": "Что нового | Bot Video Downloader", "description": "Что изменилось в каждой версии Bot Video Downloader: озвучки под своими именами, новый вид, MP3, превью и другое."}
 = What’s&nbsp;new
 Что&nbsp;нового
 = Every version, newest first. Chrome updates the extension by itself.
 Все версии, начиная с последней. Chrome обновляет расширение сам.
+= Version&nbsp;1.0.4
+Версия&nbsp;1.0.4
+= You can tell the voices apart.
+Теперь озвучки легко различить.
+= The voice has a name
+Озвучка подписана
+= When a site lets you pick a voice-over, its name shows next to the video and goes into the file name.
+Если на сайте можно выбрать озвучку, её название видно рядом с видео и попадает в имя файла.
+= A row for each voice
+Своя строка для каждой
+= Switch the voice on the site and its video joins the list. The earlier ones stay. <a href="guide-voice-overs.html">How it works</a>
+Переключите озвучку на сайте, и её видео появится в списке. Прежние останутся. <a href="guide-voice-overs.html">Как это работает</a>
+= A new look
+Новый вид
+= Bright orange, rounded cards, bigger titles and buttons. There’s a dark theme and a light one.
+Яркий оранжевый, скруглённые карточки, крупные заголовки и кнопки. Есть тёмная и светлая темы.
 = Version&nbsp;1.0.3
 Версия&nbsp;1.0.3
 = More say in what ends up in your file.
