@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="Wem17ut47gH0ItObEKaSgp99CJqrvQ76ZuS6U-uBhfw">
+<title>Bot Video Downloader: скачать видео в Chrome</title>
+<meta name="claude:search" content="Бесплатное расширение для Chrome. Находит видео, которое играет на странице, и сохраняет его обычным MP4: HLS, DASH, прямые эфиры, озвучки и субтитры. Без регистрации и дополнительных программ.">
+<meta name="description" content="Бесплатное расширение для Chrome. Находит видео, которое играет на странице, и сохраняет его обычным MP4: HLS, DASH, прямые эфиры, озвучки и субтитры. Без регистрации и дополнительных программ.">
+<meta name="theme-color" content="#ff6b1a">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/icon-48.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="canonical" href="https://botvideodownloader.pages.dev/ru/">
+<link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/">
+<link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/">
+<link rel="alternate" hreflang="x-default" href="https://botvideodownloader.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bot Video Downloader">
+<meta property="og:title" content="Bot Video Downloader: скачать видео в Chrome">
+<meta property="og:description" content="Бесплатное расширение для Chrome. Находит видео, которое играет на странице, и сохраняет его обычным MP4: HLS, DASH, прямые эфиры, озвучки и субтитры. Без регистрации и дополнительных программ.">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://botvideodownloader.pages.dev/ru/">
+<meta property="og:image" content="https://botvideodownloader.pages.dev/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@500;600;700&family=Onest:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Bot Video Downloader","applicationCategory":"BrowserApplication","operatingSystem":"Chrome","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://chromewebstore.google.com/detail/nibkammgffehkmeicmoacioimoddidpa"}</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="bubble" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="brand" href="index.html"><img src="../assets/icon.png" width="42" height="42" alt="">Bot Video Downloader</a>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
+  <nav id="nav" aria-label="Главное меню"><a href="features.html">Возможности</a><a href="how-it-works.html">Как это работает</a><a href="guides.html">Статьи</a><a href="whats-new.html">Что нового</a><a href="faq.html">Вопросы</a></nav>
+  <a class="lang" href="../index.html" lang="en" hreflang="en" aria-label="English version">EN</a>
+  <a class="btn small" data-store>Установить</a>
+</header>
+
+<main id="main" data-page="index">
+<section class="hero">
+  <div class="wrap">
+    <div class="copy">
+      <h1>Нажмите «Играть».<br>Видео&nbsp;ваше.</h1>
+      <p class="lead">Bot Video Downloader находит видео, которое играет на странице, и сохраняет его обычным MP4. Без регистрации, дополнительных программ и платной версии.</p>
+      <div class="actions"><a class="btn" data-store>Установить бесплатно</a><a class="btn ghost" href="#demo">Попробовать прямо здесь</a></div>
+      <p class="note">Не работает на YouTube и с фильмами под защитой DRM. <a href="faq.html#youtube">Почему так</a></p>
+    </div>
+    <div class="perch" data-perch="hero" data-turn="-0.28"></div>
+  </div>
+</section>
+
+<section class="demo shell" id="demo">
+  <div class="wrap">
+    <div class="head"><h2>Дайте ему&nbsp;поработать</h2><p>Запустите видео, выберите качество, скачайте. Его окно здесь выглядит и работает так же, как в Chrome. Страница придуманная, и на самом деле ничего не сохраняется.</p></div>
+    <div class="perch" data-perch="demo" data-turn="-0.3"></div>
+    <div class="browser" id="browser">
+      <div class="tabs" aria-hidden="true"><i class="lights"><b></b><b></b><b></b></i><span><i style="background:#3fbf7f"></i>Погода в горах</span><span class="on"><i style="background:var(--orange)"></i>Сквозь туманность<b>×</b></span><span><i style="background:#6a2f9e"></i>Суп на двоих</span><u>+</u></div>
+      <div class="tools"><i class="nav3"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L20 9.4M20 4.5v4.9h-4.9"/></svg></i><p class="url"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h9m4 0h3M4 16h3m4 0h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg>example.com/films/into-the-nebula<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 2.4 5 5.6.8-4 3.9.9 5.5L12 16.6 7.1 19.200l.9-5.5-4-3.9 5.6-.8Z"/></svg></p>
+        <button class="ext" id="ext" type="button" aria-label="Bot Video Downloader" aria-expanded="true" aria-controls="popup"><img src="../assets/icon.png" width="30" height="30" alt=""><b id="badge" hidden>1</b></button><i class="nav3 end3"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.500a2 2 0 1 1 4 0V7h4v4h1.500a2 2 0 1 1 0 4H17v4H5v-4.200h1.300a1.9 1.9 0 1 0 0-3.800H5V7h4Z"/></svg><b class="me"></b><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg></i></div>
+      <div class="page">
+        <div class="watch">
+          <div class="player" id="player"><canvas id="film" width="1280" height="720" role="img" aria-label="Полёт сквозь туманность, мимо проносятся звёзды"></canvas>
+            <p class="sub-line" id="line" aria-hidden="true"></p>
+            <button id="play" class="big-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15a1 1 0 0 0 1.5.860l12.5-7.500a1 1 0 0 0 0-1.720L8.5 3.640A1 1 0 0 0 7 4.500Z" fill="currentColor"/></svg>Играть</button>
+            <div class="controls"><input type="range" id="scrub" min="0" max="288" value="0" step="1" aria-label="Место в фильме">
+              <div><button type="button" id="toggle" aria-label="Играть"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.500v15l12.5-7.500Z" fill="currentColor"/><path class="i-pause" d="M7 5h3.600v14H7Zm6.4 0H17v14h-3.600Z" fill="currentColor"/></svg></button><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.5 9.500Zm11.5-1a5 5 0 0 1 0 7m2.5-9.500a8.5 8.5 0 0 1 0 12"/></svg><span id="clock">0:00 / 4:48</span><i></i><b>CC</b><b>1080p</b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></div></div></div>
+          <div class="about"><i class="face"></i><p><b>Сквозь туманность</b><span>Slow Light Films, 12 480 просмотров</span></p><u>Подписаться</u></div>
+          <p class="desc">Прямо через середину звёздного облака, с выключенными фарами. Снимать это было некому.</p>
+        </div>
+        <div class="next" aria-hidden="true"><b>Дальше</b><p><canvas data-still="1" width="240" height="135"></canvas><span>Пыль, вид изнутри<small>6:12</small></span></p><p><canvas data-still="2" width="240" height="135"></canvas><span>Две звезды, одна орбита<small>3:05</small></span></p><p><canvas data-still="0" width="240" height="135"></canvas><span>Как загорается облако<small>8:40</small></span></p></div>
+        <div class="popup" id="popup" role="group" aria-label="Окно Bot Video Downloader" data-screen="empty">
+          <div class="w-head"><button type="button" id="w-back" aria-label="Назад" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 7v10L8.5 12Z" fill="currentColor"/></svg></button><img src="../assets/icon.png" width="42" height="42" alt=""><p><b>BOT</b><span>Video Downloader</span></p><em id="w-count" hidden>1</em><button type="button" id="w-down" aria-label="Загрузки"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10m-4.5-4 4.5 4.5L16.5 10M5 19.5h14"/></svg></button><button type="button" id="w-gear" aria-label="Настройки"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2 2.6 3.2-.5 1.2 3 3 1.2-.5 3.2.1.5.1-.5-.1.5.5 3.2-3 1.2-1.2 3-3.2-.5L12 21l-2-2.6-3.2.5-1.2-3-3-1.2.5-3.2-.5-3.2 3-1.2 1.2-3 3.2.5Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+          <div class="w-sheet">
+            <div class="w-bar" id="w-bar" aria-hidden="true"><i class="on"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M7 12h10M10 17h4"/></svg></i><p><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>Поиск</p><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v7M7.5 6.7a7 7 0 1 0 9 0"/></svg></i><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5v14m6-14v14"/></svg></i><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4 9.4M4 4.5v4.9h4.9"/></svg></i><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M9.5 7V4.5h5V7M7 7l1 13h8l1-13"/></svg></i></div>
+            <div class="w-body" id="w-body">
+              <div data-on="empty" class="w-msg"><img src="../assets/empty-search.webp" width="150" height="150" alt="" loading="lazy"><h4>На этой странице видео нет</h4><p>Запустите видео, и оно появится здесь. Обнаружение работает, только пока вкладка открыта.</p></div>
+              <div data-on="found">
+                <div class="w-row"><button type="button" id="w-open" aria-label="Сквозь туманность: выбрать качество, звук и субтитры"><i class="w-thumb"><canvas data-still="0" width="240" height="135"></canvas><u class="hls">HLS</u><em>4:48</em></i><span><b>Сквозь туманность</b><small id="w-meta">1080p · 214 МБ</small><small>master.m3u8</small></span></button><button type="button" class="w-quick" id="w-quick">1080p ↓</button></div>
+                <details class="w-more"><summary>Ещё на этой странице<b>2</b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></summary><p class="w-row"><i class="w-thumb"><canvas data-still="1" width="240" height="135"></canvas><u>MP4</u><em>6:12</em></i><span><b>Пыль, вид изнутри</b><small>720p · 148 МБ</small></span></p><p class="w-row"><i class="w-thumb"><canvas data-still="2" width="240" height="135"></canvas><u>MP4</u><em>3:05</em></i><span><b>Две звезды, одна орбита</b><small>720p · 61 МБ</small></span></p></details>
+                <details class="w-out"><summary>Чего-то не хватает? Отфильтровано: 3</summary><p><b>advert.mp4</b>Реклама перед фильмом</p><p><b>preview.mp4</b>Ролик, который играет при наведении</p><p><b>click.mp3</b>Звук самой страницы</p></details>
+              </div>
+              <div data-on="pick">
+                <div class="w-film"><i class="w-thumb"><canvas data-still="0" width="240" height="135"></canvas><em>4:48</em></i><p><b>Сквозь туманность</b><small>4:48 · 48 частей · example.com</small></p></div>
+                <div class="w-card"><label for="w-name">Имя файла</label><input id="w-name" type="text" value="Сквозь туманность" maxlength="60" autocomplete="off" spellcheck="false"><p class="w-line"><span>Спрашивать, куда сохранить</span><button type="button" class="w-sw" id="w-ask" role="switch" aria-checked="false" aria-label="Спрашивать, куда сохранить"><i></i></button></p></div>
+                <fieldset id="rungs"><legend class="vh">Качество</legend></fieldset>
+                <h4>Звук</h4><fieldset class="w-chips" id="w-sound"><legend class="vh">Звук</legend><label><input class="vh" type="checkbox" value="English" checked>English</label><label><input class="vh" type="checkbox" value="Español">Español</label><label><input class="vh" type="checkbox" value="Deutsch">Deutsch</label></fieldset>
+                <h4>Субтитры</h4><fieldset class="w-checks" id="w-subs"><legend class="vh">Субтитры</legend><label><input type="checkbox" value="en"><span><b>English</b><small data-off="en">en</small></span></label><label><input type="checkbox" value="es"><span><b>Español</b><small data-off="es">es</small></span></label><label><input type="checkbox" value="fr"><span><b>Français</b><small data-off="fr">fr</small></span></label></fieldset>
+              </div>
+              <div data-on="downloads">
+                <div id="w-now" hidden><h4>Сейчас качается</h4><div class="w-job"><p><b id="r-name"></b><button type="button" id="cancel" aria-label="Отменить"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m7 7 10 10M17 7 7 17"/></svg></button></p><i class="w-track"><b id="r-bar"></b></i><p><strong id="r-part">0%</strong><span id="r-speed"></span><span id="r-done"></span></p></div></div>
+                <div id="w-earlier" hidden><h4>Раньше</h4><div id="w-list"></div></div>
+                <div class="w-msg" id="w-none"><img src="../assets/empty-downloads.webp" width="150" height="150" alt="" loading="lazy"><h4>Загрузок пока нет</h4><p>Всё сохранённое появится здесь, и удачное, и нет: можно открыть заново или рассказать, что пошло не так.</p></div>
+              </div>
+              <div data-on="settings"><h4>Окно</h4><div class="w-card w-set"><p><b>Тема</b></p><select id="w-theme" aria-label="Тема"><option value="dark">Тёмная</option><option value="light">Светлая</option></select></div><h4>Скачивание</h4><div class="w-card w-set"><p><b>Качество для быстрой кнопки</b><small>Его сохраняет кнопка в списке. Чтобы взять другое, откройте видео.</small></p><select id="w-best" aria-label="Качество для быстрой кнопки"><option value="0">Наилучшее доступное</option><option value="1">До 720p</option><option value="3">До 360p</option></select></div><div class="w-card w-set"><p><b>Спрашивать, куда сохранить</b></p><button type="button" class="w-sw" id="w-ask2" role="switch" aria-checked="false" aria-label="Спрашивать, куда сохранить, при каждой загрузке"><i></i></button></div><h4>Звук и субтитры</h4><div class="w-card w-set"><p><b>Субтитры внутри видео</b><small>Их можно включать и выключать в плеере</small></p><select id="w-inside" aria-label="Субтитры внутри видео"><option value="off">Нет</option><option value="all">Все</option></select></div></div>
+            </div>
+            <div class="w-foot"><button type="button" id="save">Скачать 1080p</button><p><b id="w-left" role="status">Пока пусто</b><span id="w-right"></span></p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="shelf"><h3>Загрузки</h3><ul id="shelf"><li class="empty">Сюда попадут сохранённые файлы.</li></ul></div>
+  </div>
+</section>
+
+<section class="build" data-stage data-step="0">
+  <div class="pin">
+    <div class="wrap">
+      <div class="lines">
+        <h2 class="vh">Как поток становится одним файлом</h2>
+        <p>Поток — это не файл. Это сотни маленьких кусочков.</p>
+        <p>Он собирает их все по порядку и не забывает про звук.</p>
+        <p>У вас остаётся один обычный MP4, который откроется везде.</p>
+      </div>
+      <div class="perch" data-perch="build" data-turn="0.45"></div>
+      <div class="frame"><div data-frame><canvas id="film2" width="960" height="540" aria-hidden="true"></canvas></div><p class="file">Сквозь туманность.mp4</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="features shell" id="features">
+  <div class="wrap">
+    <div class="head"><h2>Он думает о&nbsp;мелочах</h2></div>
+    <div class="perch" data-perch="features" data-turn="-0.4"></div>
+    <div class="grid">
+      <article class="names"><h3>Файлы, которые легко найти</h3><p>Файл называется так же, как видео на странице, а не набором букв с сервера.</p><canvas class="art" data-art="names" aria-hidden="true"></canvas></article>
+      <article class="live"><h3>Запись эфиров</h3><p>Он пишет эфир, пока вы не скажете «стоп».</p><canvas class="art" data-art="live" aria-hidden="true"></canvas><button type="button" id="rec" aria-pressed="true"><i></i><span>00:00:00</span><em>Стоп</em></button></article>
+      <article class="ladder"><h3>Качество и размер</h3><p>Сразу видно, сколько весит каждый вариант.</p><canvas class="art" data-art="ladder" aria-hidden="true"></canvas><div data-ladder></div></article>
+      <article class="sound"><h3>Никакого немого кино</h3><p>Если сайт отдаёт звук отдельно, он соединит его с картинкой. Озвучек несколько? Возьмите одну или все.</p><canvas class="art" data-art="sound" aria-hidden="true"></canvas></article>
+      <article class="junk"><h3>Только само видео</h3><p>Реклама, заставки и обрывки в список не попадают. Он покажет, что пропустил и почему.</p><canvas class="art" data-art="junk" aria-hidden="true"></canvas></article>
+      <article class="subs"><h3>Субтитры, как удобно</h3><p>Несколько языков внутри видео или отдельными файлами. Поверх картинки он их не впечатывает.</p><canvas class="art" data-art="subs" aria-hidden="true"></canvas></article>
+      <article class="disk"><h3>Сначала проверит место</h3><p>Если большой файл не поместится на диск, вы узнаете об этом до загрузки.</p><canvas class="art" data-art="disk" aria-hidden="true"></canvas></article>
+    </div>
+    <p class="more"><a class="btn" href="features.html">Все возможности</a></p>
+    <p class="langs-title"><canvas class="art" data-art="globe" aria-hidden="true"></canvas>Он говорит на 51 языке</p>
+  </div>
+  <div class="langs" aria-label="Языки интерфейса"><p id="langs"></p></div>
+</section>
+
+<section class="flow">
+  <div class="wrap">
+    <div class="head"><h2>Всё остаётся на вашем компьютере</h2><p>Посредника-сервера нет. Он работает в вашем браузере и сохраняет сразу на диск.</p></div>
+    <canvas class="art" data-art="flow" aria-hidden="true"></canvas>
+    <div class="three">
+      <div><h3>Сайт</h3><p>Отдаёт видео вашему браузеру, как при обычном просмотре.</p></div>
+      <div><h3>Ваш браузер</h3><p>Здесь он собирает части и соединяет их.</p></div>
+      <div><h3>Ваш диск</h3><p>Готовый файл попадает туда же, куда и все ваши загрузки.</p></div>
+    </div>
+  </div>
+</section>
+<section class="free shell">
+  <div class="wrap">
+    <div class="head"><h2>Бесплатно. Это вся&nbsp;цена</h2></div>
+    <div class="grid">
+      <article class="mini"><canvas class="art" data-art="icon" data-icon="coins" data-tone="amber" aria-hidden="true"></canvas><h3>Нет платной версии</h3><p>Все возможности есть у всех. Доплачивать не за что.</p></article>
+      <article class="mini"><canvas class="art" data-art="icon" data-icon="user-slash" data-tone="rose" aria-hidden="true"></canvas><h3>Нет регистрации</h3><p>Установите и запускайте видео. Кто вы, он не спрашивает.</p></article>
+      <article class="mini"><canvas class="art" data-art="icon" data-icon="box-open" data-tone="orange" aria-hidden="true"></canvas><h3>Нет лишних программ</h3><p>Всё работает в самом расширении. Больше ничего ставить не нужно.</p></article>
+    </div>
+  </div>
+</section>
+<section class="limits" id="limits">
+  <div class="wrap">
+    <div class="perch" data-perch="limits" data-turn="0.2"></div>
+    <div><h2>Чего он делать не&nbsp;станет</h2>
+      <dl>
+        <div data-art-card><dt><canvas class="art" data-art="ban" aria-hidden="true"></canvas>YouTube</dt><dd>Отказ заложен прямо в коде. Если попробовать, он объяснит почему.</dd></div>
+        <div data-art-card><dt><canvas class="art" data-art="lock" aria-hidden="true"></canvas>Взламывать DRM</dt><dd>Фильмы под защитой Widevine или FairPlay остаются под защитой. Он назовёт причину.</dd></div>
+        <div data-art-card><dt><canvas class="art" data-art="eye" aria-hidden="true"></canvas>Отправлять ваши данные</dt><dd>Нет ни сервера, ни аналитики. Запросы идут только к сайту, с которого вы сохраняете видео. <a href="../privacy.html">Политика конфиденциальности (на английском)</a></dd></div>
+      </dl></div>
+  </div>
+</section>
+
+<section class="guides shell">
+  <div class="wrap">
+    <div class="head"><h2>Коротко и&nbsp;по&nbsp;делу</h2></div>
+    <div class="cards">
+      <a class="gcard" href="guide-m3u8.html" data-art-card><canvas class="art" data-art="icon" data-icon="layer-group" data-tone="orange" aria-hidden="true"></canvas><h3>Как сохранить видео m3u8 в Chrome</h3><p>Что это за ссылка и как получить из неё один MP4.</p></a>
+      <a class="gcard" href="guide-voice-overs.html" data-art-card><canvas class="art" data-art="icon" data-icon="language" data-tone="amber" aria-hidden="true"></canvas><h3>Как выбрать озвучку</h3><p>Одна озвучка, две или все сразу в одном файле.</p></a>
+      <a class="gcard" href="guide-stopped.html" data-art-card><canvas class="art" data-art="icon" data-icon="triangle-exclamation" data-tone="rose" aria-hidden="true"></canvas><h3>Загрузка остановилась на полпути</h3><p>Как продолжить и что делать, если застряло на 99%.</p></a>
+    </div>
+    <p class="more"><a class="btn" href="guides.html">Все статьи</a></p>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <div class="copy"><h2>Он готов. Дело за&nbsp;вами</h2><p class="lead">Сделано одним разработчиком, а не компанией.</p><a class="btn" data-store>Установить бесплатно</a></div>
+    <div class="perch" data-perch="end" data-turn="-0.3"></div>
+  </div>
+  <footer class="wrap">
+    <div><b>Расширение</b><a href="features.html">Возможности</a><a href="how-it-works.html">Как это работает</a><a href="whats-new.html">Что нового</a><a href="faq.html">Вопросы</a><a data-store>Магазин Chrome</a></div>
+    <div><b>Статьи</b><a href="guide-m3u8.html">Сохранить видео m3u8</a><a href="guide-live-stream.html">Записать прямой эфир</a><a href="guide-not-found.html">Видео не нашлось</a><a href="guides.html">Все статьи</a></div>
+    <div><b>Связь</b><a href="mailto:botviddownloader@gmail.com">botviddownloader@gmail.com</a><a href="../privacy.html">Политика конфиденциальности (англ.)</a></div>
+    <p>Названия и логотипы сервисов принадлежат их владельцам, они не связаны с этим расширением. Космическая съёмка: <a href="https://www.vecteezy.com" target="_blank" rel="noopener">Vecteezy</a>.</p>
+  </footer>
+</section>
+</main>
+<script type="module" src="../js/site.js"></script>
+</body>
+</html>

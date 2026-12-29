@@ -2,6 +2,7 @@
 import * as THREE from './vendor/three.module.min.js';
 import { solid } from './shapes.js';
 import { createBot } from './bot.js';
+import { t } from './words.js';
 
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const ease = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
@@ -31,6 +32,7 @@ export function print(w, h, draw, res = 260) {
   m.redraw(); return m;
 }
 export const words = (text, color, weight = 600) => (g, w, h) => {
+  text = t(text);
   g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle'; let s = h * 0.62;
   do { g.font = `${weight} ${s}px Unbounded, system-ui, sans-serif`; s -= 2; } while (g.measureText(text).width > w * 0.96 && s > 8);
   g.fillText(text, w / 2, h * 0.53);

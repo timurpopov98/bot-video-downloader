@@ -5,10 +5,12 @@ The current site. The finished pages are static files and need no server code.
 ```
 src/layout.html       header, footer and everything around a page
 src/pages/*.html      the content of each page (edit these)
-build.mjs             puts pages into the layout: node build.mjs
-*.html                the finished pages (generated, don't edit by hand)
+src/ru/               the Russian words: guides in full, other pages as pairs of lines
+build.mjs             puts pages into the layout, in both languages: node build.mjs
+*.html, ru/*.html                the finished pages (generated, don't edit by hand)
 sitemap.xml, robots.txt, 404.html  also generated; the address is HOME in build.mjs
 css/site.css          all styling
+js/words.js           the words the scripts show, in Russian
 js/site.js            menu, demo, search, moving between pages
 js/scene.js           the bot's flight, the service tiles, the video pieces
 js/art.js             the moving 3D pictures inside the cards
@@ -37,6 +39,12 @@ view. To move it, move or resize the box in `index.html` or `site.css`. When no
 box is on screen it waits at the right edge. `data-turn` is the angle it faces.
 
 With "reduce motion" switched on, it stays still in its boxes.
+
+## Two languages
+
+English is at the root, Russian under `/ru/`. Change the English page first and run
+the build: it stops and names every line whose Russian pair no longer matches.
+The privacy policy exists in English only.
 
 ## Copy
 

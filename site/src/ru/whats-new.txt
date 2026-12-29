@@ -1,0 +1,63 @@
+{"title": "Что нового | Bot Video Downloader", "description": "Что изменилось в каждой версии Bot Video Downloader: озвучки, MP3, превью, имена файлов и другое в 1.0.3."}
+= What’s&nbsp;new
+Что&nbsp;нового
+= Every version, newest first. Chrome updates the extension by itself.
+Все версии, начиная с последней. Chrome обновляет расширение сам.
+= Version&nbsp;1.0.3
+Версия&nbsp;1.0.3
+= More say in what ends up in your file.
+Теперь вы точнее решаете, что попадёт в файл.
+= Several voice-overs, one file
+Несколько озвучек в одном файле
+= When a video has more than one voice, take the one you like, a few, or all of them. Your player shows each by name. <a href="guide-voice-overs.html">How to choose</a>
+Если озвучек несколько, возьмите любимую, две или все сразу. В плеере каждая будет под своим именем. <a href="guide-voice-overs.html">Как выбрать</a>
+= Sound as MP3
+Звук в MP3
+= Saving only the sound? It can be an MP3 now. Set it once in settings. <a href="guide-mp3.html">How to do it</a>
+Сохраняете только звук? Теперь можно в MP3. Достаточно один раз выбрать это в настройках. <a href="guide-mp3.html">Как это сделать</a>
+= A look before you save
+Взглянуть до загрузки
+= Rest the pointer on a row and a few seconds of the video play right there.
+Наведите курсор на строку, и несколько секунд видео проиграются прямо в ней.
+= Save again
+Сохранить снова
+= If the browser couldn’t write the finished file, one press tries again. Nothing is downloaded twice.
+Если браузер не смог записать готовый файл, хватит одного нажатия. Второй раз ничего не качается.
+= Tidy names
+Имена без мусора
+= Have words like “watch online” removed from every file name, or replaced with your own.
+Слова вроде «смотреть онлайн» можно убирать из имён файлов или заменять своими.
+= SRT or VTT
+SRT или VTT
+= Choose which kind of subtitle file you get.
+Выберите, в каком виде сохранять файлы субтитров.
+= Up to ten at once
+До десяти сразу
+= The limit on downloads running side by side is higher.
+Одновременно может идти больше загрузок, чем раньше.
+= A note when it’s done
+Скажет, когда готово
+= He can tell you when a download has finished or failed. It’s off until you turn it on.
+Он может сообщить, что загрузка закончилась или не удалась. Пока вы это не включите, он молчит.
+= An honest “no”
+Честное «нет»
+= Videos and songs locked by the site are called protected right away, instead of being saved as a file that won’t play.
+Если сайт закрыл видео или песню защитой, он скажет об этом сразу, а не сохранит файл, который не откроется.
+= More stream playlists are read correctly, including low-latency live streams and recordings with gaps.
+Правильно читается больше потоков, в том числе эфиры с малой задержкой и записи с пропусками.
+= A file that’s no longer on the site is called gone, instead of failing without a reason.
+Если файла на сайте уже нет, он так и скажет, а не выдаст ошибку без причины.
+= The familiar dark window is back, with everything 1.0 brought. There’s a light theme in settings.
+Вернулось привычное тёмное окно со всем, что появилось в 1.0. Светлая тема есть в настройках.
+= Many more players: embedded, hidden, and those that put the video together inside the page.
+Намного больше плееров: встроенные, скрытые и те, что собирают видео прямо на странице.
+= If a video has no address, it can be recorded from its player while it plays.
+Если у видео нет адреса, его можно записать из плеера, пока оно идёт.
+= A short list with the video you came for on top. The rest waits under “Also on this page”.
+Короткий список, и нужное видео сверху. Остальное ждёт в разделе «Ещё на этой странице».
+= Live streams in the quality you choose, with picture and sound in step.
+Прямые эфиры в выбранном качестве, звук не расходится с картинкой.
+= Several sound and subtitle languages in one file.
+Несколько языков звука и субтитров в одном файле.
+= Side panel, a list for all tabs, “Download all”, your own file names and folders.
+Боковая панель, список по всем вкладкам, «Скачать всё», свои имена файлов и папки.

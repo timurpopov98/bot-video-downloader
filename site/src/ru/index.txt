@@ -1,0 +1,233 @@
+{"title": "Bot Video Downloader: скачать видео в Chrome", "description": "Бесплатное расширение для Chrome. Находит видео, которое играет на странице, и сохраняет его обычным MP4: HLS, DASH, прямые эфиры, озвучки и субтитры. Без регистрации и дополнительных программ."}
+= Press play.<br>Keep the&nbsp;video.
+Нажмите «Играть».<br>Видео&nbsp;ваше.
+= Bot Video Downloader finds the video a page is playing and saves it as an ordinary MP4. No account, no companion app, no paid tier.
+Bot Video Downloader находит видео, которое играет на странице, и сохраняет его обычным MP4. Без регистрации, дополнительных программ и платной версии.
+= Try it on this page
+Попробовать прямо здесь
+= Doesn’t work on YouTube or DRM-protected films. <a href="faq.html#youtube">Here’s why</a>
+Не работает на YouTube и с фильмами под защитой DRM. <a href="faq.html#youtube">Почему так</a>
+= Go on, put him to&nbsp;work
+Дайте ему&nbsp;поработать
+= Press play, choose a quality, download. His window looks and works here the way it does in Chrome. The page is made up, and nothing is really saved.
+Запустите видео, выберите качество, скачайте. Его окно здесь выглядит и работает так же, как в Chrome. Страница придуманная, и на самом деле ничего не сохраняется.
+= Weather in the hills
+Погода в горах
+= </i>Into the nebula<b>×</b>
+</i>Сквозь туманность<b>×</b>
+= Soup for two
+Суп на двоих
+= A flight through a nebula, with stars streaming past
+Полёт сквозь туманность, мимо проносятся звёзды
+= Press play
+Играть
+= Position in the film
+Место в фильме
+= Play
+Играть
+= Into the nebula
+Сквозь туманность
+= Slow Light Films, 12,480 views
+Slow Light Films, 12 480 просмотров
+= Follow
+Подписаться
+= Straight through the middle of a cloud of stars, with the lights off. Nobody was there to film it.
+Прямо через середину звёздного облака, с выключенными фарами. Снимать это было некому.
+= Up next
+Дальше
+= Dust, seen from the inside<small>6:12</small>
+Пыль, вид изнутри<small>6:12</small>
+= Two stars, one orbit<small>3:05</small>
+Две звезды, одна орбита<small>3:05</small>
+= How a cloud lights up<small>8:40</small>
+Как загорается облако<small>8:40</small>
+= Bot Video Downloader window
+Окно Bot Video Downloader
+= Back
+Назад
+= Downloads
+Загрузки
+= Settings
+Настройки
+= Search
+Поиск
+= No media on this page
+На этой странице видео нет
+= Start playing a video and it will show up here. Detection only runs while the tab is open.
+Запустите видео, и оно появится здесь. Обнаружение работает, только пока вкладка открыта.
+= Into the nebula: choose quality, sound and subtitles
+Сквозь туманность: выбрать качество, звук и субтитры
+= 1080p · 214 MB
+1080p · 214 МБ
+= Also on this page<b>2</b>
+Ещё на этой странице<b>2</b>
+= Dust, seen from the inside
+Пыль, вид изнутри
+= 720p · 148 MB
+720p · 148 МБ
+= Two stars, one orbit
+Две звезды, одна орбита
+= 720p · 61 MB
+720p · 61 МБ
+= Missing something? 3 filtered out
+Чего-то не хватает? Отфильтровано: 3
+= </b>An advert before the film
+</b>Реклама перед фильмом
+= </b>A short clip shown on hover
+</b>Ролик, который играет при наведении
+= </b>A sound of the page
+</b>Звук самой страницы
+= 4:48 · 48 segments · example.com
+4:48 · 48 частей · example.com
+= File name
+Имя файла
+= Ask where to save
+Спрашивать, куда сохранить
+= Quality
+Качество
+= Sound
+Звук
+= Subtitles
+Субтитры
+= Running now
+Сейчас качается
+= Cancel
+Отменить
+= Earlier
+Раньше
+= No downloads yet
+Загрузок пока нет
+= Anything you save shows up here, finished or failed, so you can open it again or tell us what went wrong.
+Всё сохранённое появится здесь, и удачное, и нет: можно открыть заново или рассказать, что пошло не так.
+= Window
+Окно
+= Theme
+Тема
+= Dark
+Тёмная
+= Light
+Светлая
+= Downloading
+Скачивание
+= One-press quality
+Качество для быстрой кнопки
+= The quality saved by the button in the list. Open a video to choose another one.
+Его сохраняет кнопка в списке. Чтобы взять другое, откройте видео.
+= Best available
+Наилучшее доступное
+= Up to 720p
+До 720p
+= Up to 360p
+До 360p
+= Ask where to save, for every download
+Спрашивать, куда сохранить, при каждой загрузке
+= Sound and subtitles
+Звук и субтитры
+= Subtitles inside the video
+Субтитры внутри видео
+= They can be turned on and off in the player
+Их можно включать и выключать в плеере
+= Off
+Нет
+= All
+Все
+= Download 1080p
+Скачать 1080p
+= Nothing yet
+Пока пусто
+= Saved files land here.
+Сюда попадут сохранённые файлы.
+= How a stream becomes one file
+Как поток становится одним файлом
+= A stream isn’t a file. It’s hundreds of small pieces.
+Поток — это не файл. Это сотни маленьких кусочков.
+= He collects every piece in order, and brings the sound along.
+Он собирает их все по порядку и не забывает про звук.
+= You get one ordinary MP4 that plays anywhere.
+У вас остаётся один обычный MP4, который откроется везде.
+= Into the nebula.mp4
+Сквозь туманность.mp4
+= He sweats the small&nbsp;stuff
+Он думает о&nbsp;мелочах
+= Files you can find again
+Файлы, которые легко найти
+= Saved under the page’s own title, caption or film name instead of the server’s address.
+Файл называется так же, как видео на странице, а не набором букв с сервера.
+= Live streams, recorded
+Запись эфиров
+= He records while the stream runs, until you say stop.
+Он пишет эфир, пока вы не скажете «стоп».
+= Stop
+Стоп
+= Every quality, with its size
+Качество и размер
+= See what each one weighs before you choose.
+Сразу видно, сколько весит каждый вариант.
+= Never a silent film
+Никакого немого кино
+= When a site sends the sound separately, he joins it to the picture. Several voice-overs? Take one, or all of them.
+Если сайт отдаёт звук отдельно, он соединит его с картинкой. Озвучек несколько? Возьмите одну или все.
+= Only the real video
+Только само видео
+= Adverts, previews and stray pieces are filtered out. He also shows you what he skipped, and why.
+Реклама, заставки и обрывки в список не попадают. Он покажет, что пропустил и почему.
+= Subtitles, your way
+Субтитры, как удобно
+= Tuck several languages inside the video, or save them as separate files. Never burned into the picture.
+Несколько языков внутри видео или отдельными файлами. Поверх картинки он их не впечатывает.
+= Checks for space first
+Сначала проверит место
+= If a big download won’t fit on your disk, you hear about it before it starts.
+Если большой файл не поместится на диск, вы узнаете об этом до загрузки.
+= See every feature
+Все возможности
+= </canvas>He speaks 51 languages
+</canvas>Он говорит на 51 языке
+= Interface languages
+Языки интерфейса
+= Nothing leaves your&nbsp;computer
+Всё остаётся на вашем компьютере
+= There’s no server in the middle. He works inside your browser and saves straight to your disk.
+Посредника-сервера нет. Он работает в вашем браузере и сохраняет сразу на диск.
+= The site
+Сайт
+= Sends the video to your browser, the way it does when you watch.
+Отдаёт видео вашему браузеру, как при обычном просмотре.
+= Your browser
+Ваш браузер
+= He picks up the pieces here and puts them together.
+Здесь он собирает части и соединяет их.
+= Your disk
+Ваш диск
+= The finished file lands where your downloads always go.
+Готовый файл попадает туда же, куда и все ваши загрузки.
+= Free, and that’s the whole&nbsp;price
+Бесплатно. Это вся&nbsp;цена
+= No paid tier
+Нет платной версии
+= Every feature is in the one version. There’s nothing to upgrade to.
+Все возможности есть у всех. Доплачивать не за что.
+= No account
+Нет регистрации
+= Install it and press play. He never asks who you are.
+Установите и запускайте видео. Кто вы, он не спрашивает.
+= No companion app
+Нет лишних программ
+= Everything runs in the extension. Nothing else to install.
+Всё работает в самом расширении. Больше ничего ставить не нужно.
+= Three things he won’t&nbsp;do
+Чего он делать не&nbsp;станет
+= </canvas>YouTube
+</canvas>YouTube
+= Refused on purpose, in the code. If you try, a screen explains why.
+Отказ заложен прямо в коде. Если попробовать, он объяснит почему.
+= </canvas>Break DRM
+</canvas>Взламывать DRM
+= Films protected by Widevine or FairPlay stay protected. He tells you the reason.
+Фильмы под защитой Widevine или FairPlay остаются под защитой. Он назовёт причину.
+= </canvas>Send your data anywhere
+</canvas>Отправлять ваши данные
+= There’s no server and no analytics. The only requests go to the site whose video you’re saving. <a href="privacy.html">Read the privacy policy</a>
+Нет ни сервера, ни аналитики. Запросы идут только к сайту, с которого вы сохраняете видео. <a href="privacy.html">Политика конфиденциальности (на английском)</a>
+= Short guides, no&nbsp;fluff
+Коротко и&nbsp;по&nbsp;делу

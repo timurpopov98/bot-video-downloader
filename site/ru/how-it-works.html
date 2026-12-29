@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="Wem17ut47gH0ItObEKaSgp99CJqrvQ76ZuS6U-uBhfw">
+<title>Как это работает | Bot Video Downloader</title>
+<meta name="claude:search" content="Как Bot Video Downloader находит видео, соединяет его части и сохраняет один файл прямо в браузере. С объяснением каждого разрешения.">
+<meta name="description" content="Как Bot Video Downloader находит видео, соединяет его части и сохраняет один файл прямо в браузере. С объяснением каждого разрешения.">
+<meta name="theme-color" content="#ff6b1a">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/icon-48.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="canonical" href="https://botvideodownloader.pages.dev/ru/how-it-works">
+<link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/how-it-works">
+<link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/how-it-works">
+<link rel="alternate" hreflang="x-default" href="https://botvideodownloader.pages.dev/how-it-works">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bot Video Downloader">
+<meta property="og:title" content="Как это работает | Bot Video Downloader">
+<meta property="og:description" content="Как Bot Video Downloader находит видео, соединяет его части и сохраняет один файл прямо в браузере. С объяснением каждого разрешения.">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://botvideodownloader.pages.dev/ru/how-it-works">
+<meta property="og:image" content="https://botvideodownloader.pages.dev/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@500;600;700&family=Onest:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Bot Video Downloader","applicationCategory":"BrowserApplication","operatingSystem":"Chrome","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://chromewebstore.google.com/detail/nibkammgffehkmeicmoacioimoddidpa"}</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="bubble" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="brand" href="index.html"><img src="../assets/icon.png" width="42" height="42" alt="">Bot Video Downloader</a>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
+  <nav id="nav" aria-label="Главное меню"><a href="features.html">Возможности</a><a href="how-it-works.html" aria-current="page">Как это работает</a><a href="guides.html">Статьи</a><a href="whats-new.html">Что нового</a><a href="faq.html">Вопросы</a></nav>
+  <a class="lang" href="../how-it-works.html" lang="en" hreflang="en" aria-label="English version">EN</a>
+  <a class="btn small" data-store>Установить</a>
+</header>
+
+<main id="main" data-page="how-it-works">
+<section class="top amber">
+  <div class="wrap">
+    <div class="copy"><h1>Что происходит, когда вы нажали «Играть»</h1><p class="lead">Пять шагов, и все внутри вашего браузера.</p></div>
+    <div class="perch" data-perch="top-how" data-turn="-0.3"></div>
+  </div>
+</section>
+<section class="steps shell">
+  <div class="wrap">
+    <ol>
+      <li class="s-icon" data-art-card><canvas class="art" data-art="icon" data-icon="circle-play" data-tone="orange" aria-hidden="true"></canvas><div><h2>Вы запускаете видео</h2><p>Страница просит видео у своего сервера. Он замечает этот запрос и так его находит.</p></div></li>
+      <li class="s-junk" data-art-card><canvas class="art" data-art="junk" aria-hidden="true"></canvas><div><h2>Он разбирает увиденное</h2><p>Страница запрашивает сотни разных вещей. Рекламу, заставки и обрывки он откладывает в сторону, а видео оставляет.</p></div></li>
+      <li class="s-icon" data-art-card><canvas class="art" data-art="icon" data-icon="list-ul" data-tone="ink" aria-hidden="true"></canvas><div><h2>Вы выбираете</h2><p>Нажмите кнопку расширения. Откроется список с названиями, картинками, качеством и размером.</p></div></li>
+      <li class="s-sound" data-art-card><canvas class="art" data-art="sound" aria-hidden="true"></canvas><div><h2>Он собирает файл</h2><p>Части соединяются по порядку вместе со звуком. Это происходит на скрытой странице, поэтому окно можно закрыть.</p></div></li>
+      <li class="s-icon" data-art-card><canvas class="art" data-art="icon" data-icon="download" data-tone="orange" aria-hidden="true"></canvas><div><h2>Вы получаете файл</h2><p>Он лежит в обычной папке загрузок. Отдельные части удаляются.</p></div></li>
+    </ol>
+  </div>
+</section>
+<section class="flow">
+  <div class="wrap">
+    <div class="head"><h2>Всё остаётся на вашем компьютере</h2><p>Посредника-сервера нет. Он работает в вашем браузере и сохраняет сразу на диск.</p></div>
+    <canvas class="art" data-art="flow" aria-hidden="true"></canvas>
+    <div class="three">
+      <div><h3>Сайт</h3><p>Отдаёт видео вашему браузеру, как при обычном просмотре.</p></div>
+      <div><h3>Ваш браузер</h3><p>Здесь он собирает части и соединяет их.</p></div>
+      <div><h3>Ваш диск</h3><p>Готовый файл попадает туда же, куда и все ваши загрузки.</p></div>
+    </div>
+  </div>
+</section>
+<section class="perms shell">
+  <div class="wrap">
+    <div class="head"><h2>Зачем нужно каждое разрешение</h2></div>
+    <div class="grid">
+      <article class="mini"><canvas class="art" data-art="icon" data-icon="magnifying-glass" data-tone="orange" aria-hidden="true"></canvas><h3>Видеть запросы страниц</h3><p>Чтобы заметить, когда страница просит видео. Он только читает запросы и никуда их не передаёт.</p><code>webRequest</code></article>
+      <article class="mini"><canvas class="art" data-art="icon" data-icon="link" data-tone="plum" aria-hidden="true"></canvas><h3>Указывать адрес страницы</h3><p>Без заголовка Referer многие сайты не отдают видео.</p><code>declarativeNetRequest</code></article>
+      <article class="mini"><canvas class="art" data-art="icon" data-icon="download" data-tone="ink" aria-hidden="true"></canvas><h3>Загрузки</h3><p>Чтобы сохранить готовый файл туда, куда браузер сохраняет всё остальное.</p><code>downloads</code></article>
+      <article class="mini"><canvas class="art" data-art="icon" data-icon="hard-drive" data-tone="ink" aria-hidden="true"></canvas><h3>Хранилище</h3><p>Для настроек, истории и частей большого видео, пока файл не готов.</p><code>storage, unlimitedStorage</code></article>
+      <article class="mini"><canvas class="art" data-art="icon" data-icon="clock" data-tone="rose" aria-hidden="true"></canvas><h3>Скрытая страница</h3><p>Чтобы закончить работу при закрытом окне.</p><code>offscreen</code></article>
+      <article class="mini"><canvas class="art" data-art="icon" data-icon="globe" data-tone="amber" aria-hidden="true"></canvas><h3>Все сайты</h3><p>Видео может оказаться на любой странице. Он читает её, только чтобы найти видео и его название.</p><code>доступ к сайтам</code></article>
+      <article class="mini"><canvas class="art" data-art="icon" data-icon="list-ul" data-tone="orange" aria-hidden="true"></canvas><h3>Боковая панель и меню</h3><p>Чтобы показывать тот же список рядом со страницей и добавить команды в меню правой кнопки.</p><code>sidePanel, contextMenus</code></article>
+      <article class="mini"><canvas class="art" data-art="icon" data-icon="folder-open" data-tone="plum" aria-hidden="true"></canvas><h3>Открыть файл, не дать уснуть</h3><p>По желанию. Chrome сначала спросит вас, когда вы нажмёте «Открыть» или включите настройку.</p><code>downloads.open, power</code></article>
+      <article class="mini"><canvas class="art" data-art="icon" data-icon="check" data-tone="rose" aria-hidden="true"></canvas><h3>Сказать, что готово</h3><p>Тоже по желанию. Только чтобы сообщить, что загрузка закончилась или не удалась.</p><code>notifications</code></article>
+    </div>
+  </div>
+</section>
+<section class="limits keeps">
+  <div class="wrap">
+    <div class="perch" data-perch="keeps" data-turn="0.2"></div>
+    <div><h2>Что он помнит и&nbsp;как&nbsp;долго</h2>
+      <dl>
+        <div><dt>Ваши настройки</dt><dd>Пока вы их не поменяете или не удалите расширение.</dd></div>
+        <div><dt>История загрузок</dt><dd>Пока вы её не очистите. Сколько записей хранить, выбираете вы.</dd></div>
+        <div><dt>Видео, найденные во вкладке</dt><dd>Пока вы не закроете вкладку или не перезапустите браузер.</dd></div>
+        <div><dt>Части большого видео</dt><dd>Пока файл не сохранён.</dd></div>
+      </dl>
+      <p class="more">Всё это остаётся на вашем компьютере. <a href="../privacy.html">Политика конфиденциальности (на английском)</a></p></div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <div class="copy"><h2>Он готов. Дело за&nbsp;вами</h2><p class="lead">Сделано одним разработчиком, а не компанией.</p><a class="btn" data-store>Установить бесплатно</a></div>
+    <div class="perch" data-perch="end" data-turn="-0.3"></div>
+  </div>
+  <footer class="wrap">
+    <div><b>Расширение</b><a href="features.html">Возможности</a><a href="how-it-works.html">Как это работает</a><a href="whats-new.html">Что нового</a><a href="faq.html">Вопросы</a><a data-store>Магазин Chrome</a></div>
+    <div><b>Статьи</b><a href="guide-m3u8.html">Сохранить видео m3u8</a><a href="guide-live-stream.html">Записать прямой эфир</a><a href="guide-not-found.html">Видео не нашлось</a><a href="guides.html">Все статьи</a></div>
+    <div><b>Связь</b><a href="mailto:botviddownloader@gmail.com">botviddownloader@gmail.com</a><a href="../privacy.html">Политика конфиденциальности (англ.)</a></div>
+    <p>Названия и логотипы сервисов принадлежат их владельцам, они не связаны с этим расширением. Космическая съёмка: <a href="https://www.vecteezy.com" target="_blank" rel="noopener">Vecteezy</a>.</p>
+  </footer>
+</section>
+</main>
+<script type="module" src="../js/site.js"></script>
+</body>
+</html>

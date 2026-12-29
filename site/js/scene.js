@@ -5,6 +5,7 @@ import * as THREE from './vendor/three.module.min.js';
 import { createBot, studioEnvironment, superball, BOT_HEIGHT } from './bot.js';
 import { drawStill, ready } from './film.js';
 import { icon, slab } from './shapes.js';
+import { t as words } from './words.js';
 
 /* the app tiles that circle the bot: icon, tile colour, icon colour */
 const SERVICES = [['vimeo-v', 0x17b1e7], ['twitch', 0x8b3dff], ['reddit-alien', 0xffffff, 0xff4500], ['tiktok', 0x111014], ['instagram', 0xe5337b], ['x-twitter', 0xffffff, 0x111014], ['facebook-f', 0x0866ff], ['dailymotion', 0x12284c]];
@@ -133,7 +134,7 @@ export function startScene({ canvas, still, bubble }) {
 
   const now = () => performance.now() / 1000;
   let pokes = 0, lastPoke = 0, bubbleUntil = 0, idleAt = now() + 5;
-  function say(text, seconds = 2.2) { bubble.textContent = text; bubble.classList.add('on'); bubbleUntil = now() + seconds; }
+  function say(text, seconds = 2.2) { bubble.textContent = words(text); bubble.classList.add('on'); bubbleUntil = now() + seconds; }
   const act = (name) => bot.play(name, now());
   const over = (x, y) => Math.hypot((x - cur.x) / 0.8, y - cur.y) < cur.h * 0.44;
   const interactive = 'a, button, input, summary, label, [role=button]';

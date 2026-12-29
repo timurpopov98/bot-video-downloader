@@ -1,0 +1,127 @@
+{"title": "Возможности | Bot Video Downloader", "description": "Всё, что умеет Bot Video Downloader: потоки HLS и DASH, запись эфиров, выбор озвучки, MP3, субтитры, размер до загрузки, 51 язык."}
+= Everything he can&nbsp;do
+Всё, что он&nbsp;умеет
+= Find a video, choose a quality, get a file. Here’s all that happens in between.
+Нашли видео, выбрали качество, получили файл. А вот что происходит между этими шагами.
+= Finding the video
+Найти видео
+= He watches what the page plays and lists only what’s worth saving.
+Он следит за тем, что играет на странице, и показывает только то, что стоит сохранить.
+= HLS and DASH streams
+Потоки HLS и DASH
+= The .m3u8 and .mpd kind, put back together into one playable file.
+Те самые .m3u8 и .mpd. Он собирает их в один обычный файл.
+= Plain files too
+И обычные файлы
+= MP4, WEBM and MOV, saved as they are.
+MP4, WEBM и MOV сохраняются как есть.
+= Embedded players
+Встроенные плееры
+= Some sites only serve a video to their own player. He asks with the address the player used.
+Некоторые сайты отдают видео только своему плееру. Он обращается с того же адреса, что и плеер.
+= Only the real video
+Только само видео
+= Segments, adverts and preview frames are left out. You can see what was skipped, and why.
+Обрывки, реклама и кадры-заставки в список не попадают. Можно посмотреть, что он пропустил и почему.
+= A picture for every row
+Картинка у каждой строки
+= On a page with many videos, each row has its own name and thumbnail.
+Если видео на странице много, у каждого своё название и своя картинка.
+= Sizes before you choose
+Размер заранее
+= Each quality shows its size, even when the site hides them in separate playlists.
+Возле каждого качества указан размер, даже если сайт прячет их по отдельным спискам.
+= A look before you save
+Взглянуть до загрузки
+= Rest the pointer on a row and a few seconds of the video play right there.
+Наведите курсор на строку, и несколько секунд видео проиграются прямо в ней.
+= When there’s no address
+Когда адреса нет
+= Some players never show where the video comes from. He can record it from the player while it plays.
+Бывает, что плеер не выдаёт, откуда берётся видео. Тогда его можно записать прямо из плеера, пока оно идёт.
+= Short clips
+Короткие ролики
+= On a page of short clips, the list follows the one on your screen.
+В ленте роликов список следует за тем, который сейчас на экране.
+= Saving it
+Сохранить
+= One file at the end, with everything in it.
+В итоге один файл, и в нём всё.
+= Sound included
+Со звуком
+= A separate audio track is joined to the picture, so the film isn’t silent.
+Если звук идёт отдельно, он соединит его с картинкой. Немого кино не будет.
+= Your choice of voice-over
+Озвучка на выбор
+= When a video has several, take one, a few, or all of them in a single file. <a href="guide-voice-overs.html">How to choose</a>
+Если озвучек несколько, возьмите одну, две или сразу все в одном файле. <a href="guide-voice-overs.html">Как выбрать</a>
+= Films in several parts
+Фильмы из частей
+= When a site cuts a film into parts, you get one row and one file.
+Если сайт режет фильм на части, у вас будет одна строка и один файл.
+= Live streams
+Прямые эфиры
+= Recorded while they run, until you press stop.
+Он пишет эфир, пока тот идёт или пока вы не нажмёте «Стоп».
+= AES-128 streams
+Потоки с AES-128
+= Ordinary encrypted HLS works. That’s not the same thing as DRM.
+Обычный зашифрованный HLS работает. Это не то же самое, что DRM.
+= Close the window
+Окно можно закрыть
+= Once a download starts, it carries on without the popup.
+Начатая загрузка продолжается и без него.
+= Room to spare
+Хватит ли места
+= He checks free space before a big download and tells you if it won’t fit.
+Перед большой загрузкой он проверяет диск и предупреждает, если файл не поместится.
+= Names that make sense
+Понятные имена
+= Files are called what the page calls them.
+Файл называется так же, как видео на странице.
+= Subtitles
+Субтитры
+= Several languages inside the video, or separate files as SRT or VTT. Never burned in.
+Несколько языков внутри видео или отдельные файлы SRT и VTT. Поверх картинки он их не впечатывает.
+= Only the sound
+Только звук
+= Save a talk without the picture, as M4A or MP3. Plain audio files work too.
+Лекцию можно сохранить без картинки, в M4A или MP3. Обычные аудиофайлы тоже подходят.
+= Save again
+Сохранить снова
+= If the browser couldn’t write the finished file, one press tries again. Nothing is downloaded twice.
+Если браузер не смог записать готовый файл, хватит одного нажатия. Второй раз ничего не качается.
+= Up to ten at once
+До десяти сразу
+= Start several and let them run side by side. You decide how many.
+Запустите несколько загрузок, пусть идут рядом. Сколько именно, решаете вы.
+= Set up your way
+Настроить под себя
+= A few settings, all kept on your computer.
+Немного настроек, и все хранятся на вашем компьютере.
+= Preferred quality
+Любимое качество
+= Tell him once what you usually want.
+Один раз скажите, какое вам обычно нужно.
+= Download history
+История загрузок
+= You decide how many entries to keep, and can clear it any time.
+Вы решаете, сколько записей хранить, и можете очистить её в любой момент.
+= 51 languages
+51 язык
+= The whole interface, not just the menu.
+Переведён весь интерфейс, а не только меню.
+= Tidy names
+Имена без мусора
+= Have words like “watch online” removed from every file name, or replaced with your own.
+Слова вроде «смотреть онлайн» можно убирать из имён файлов или заменять своими.
+= Side panel and all tabs
+Боковая панель и все вкладки
+= Keep the list open beside the page, or see the videos of every tab in one place.
+Держите список рядом со страницей или смотрите видео со всех вкладок в одном месте.
+= A note when it’s done
+Скажет, когда готово
+= He can tell you when a download has finished. It’s off until you turn it on.
+Он может сообщить, что загрузка закончилась. Пока вы это не включите, он молчит.
+= He speaks 51&nbsp;languages
+Он говорит на&nbsp;51&nbsp;языке

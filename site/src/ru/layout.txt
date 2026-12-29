@@ -1,0 +1,46 @@
+= Skip to content
+К содержанию
+= Main
+Главное меню
+= Menu
+Меню
+= Features
+Возможности
+= How it works
+Как это работает
+= Guides
+Статьи
+= What’s new
+Что нового
+= FAQ
+Вопросы
+= Add to Chrome
+Установить
+= Add to Chrome, free
+Установить бесплатно
+= He’s ready when you&nbsp;are
+Он готов. Дело за&nbsp;вами
+= Made by one developer, not a company.
+Сделано одним разработчиком, а не компанией.
+= Extension
+Расширение
+= Chrome Web Store
+Магазин Chrome
+= Save an m3u8 video
+Сохранить видео m3u8
+= Record a live stream
+Записать прямой эфир
+= Video not found
+Видео не нашлось
+= All guides
+Все статьи
+= Contact
+Связь
+= Privacy policy
+Политика конфиденциальности (англ.)
+= Service names and logos belong to their owners, who are not connected with this extension. Space footage from <a href="https://www.vecteezy.com" target="_blank" rel="noopener">Vecteezy</a>.
+Названия и логотипы сервисов принадлежат их владельцам, они не связаны с этим расширением. Космическая съёмка: <a href="https://www.vecteezy.com" target="_blank" rel="noopener">Vecteezy</a>.
+= RU
+EN
+= Русская версия
+English version

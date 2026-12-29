@@ -1,15 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://botvideodownloader.pages.dev/faq</loc></url>
-<url><loc>https://botvideodownloader.pages.dev/features</loc></url>
-<url><loc>https://botvideodownloader.pages.dev/guide-is-it-safe</loc></url>
-<url><loc>https://botvideodownloader.pages.dev/guide-live-stream</loc></url>
-<url><loc>https://botvideodownloader.pages.dev/guide-m3u8</loc></url>
-<url><loc>https://botvideodownloader.pages.dev/guide-not-found</loc></url>
-<url><loc>https://botvideodownloader.pages.dev/guide-quality</loc></url>
-<url><loc>https://botvideodownloader.pages.dev/guide-subtitles</loc></url>
-<url><loc>https://botvideodownloader.pages.dev/guides</loc></url>
-<url><loc>https://botvideodownloader.pages.dev/how-it-works</loc></url>
-<url><loc>https://botvideodownloader.pages.dev/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>https://botvideodownloader.pages.dev/faq</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/faq"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/faq"/></url>
+<url><loc>https://botvideodownloader.pages.dev/features</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/features"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/features"/></url>
+<url><loc>https://botvideodownloader.pages.dev/guide-is-it-safe</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/guide-is-it-safe"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/guide-is-it-safe"/></url>
+<url><loc>https://botvideodownloader.pages.dev/guide-live-stream</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/guide-live-stream"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/guide-live-stream"/></url>
+<url><loc>https://botvideodownloader.pages.dev/guide-m3u8</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/guide-m3u8"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/guide-m3u8"/></url>
+<url><loc>https://botvideodownloader.pages.dev/guide-mp3</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/guide-mp3"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/guide-mp3"/></url>
+<url><loc>https://botvideodownloader.pages.dev/guide-not-found</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/guide-not-found"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/guide-not-found"/></url>
+<url><loc>https://botvideodownloader.pages.dev/guide-quality</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/guide-quality"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/guide-quality"/></url>
+<url><loc>https://botvideodownloader.pages.dev/guide-stopped</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/guide-stopped"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/guide-stopped"/></url>
+<url><loc>https://botvideodownloader.pages.dev/guide-subtitles</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/guide-subtitles"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/guide-subtitles"/></url>
+<url><loc>https://botvideodownloader.pages.dev/guide-voice-overs</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/guide-voice-overs"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/guide-voice-overs"/></url>
+<url><loc>https://botvideodownloader.pages.dev/guides</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/guides"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/guides"/></url>
+<url><loc>https://botvideodownloader.pages.dev/how-it-works</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/how-it-works"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/how-it-works"/></url>
+<url><loc>https://botvideodownloader.pages.dev/</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/"/></url>
 <url><loc>https://botvideodownloader.pages.dev/privacy</loc></url>
+<url><loc>https://botvideodownloader.pages.dev/whats-new</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/whats-new"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/whats-new"/></url>
+<url><loc>https://botvideodownloader.pages.dev/ru/faq</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/faq"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/faq"/></url>
+<url><loc>https://botvideodownloader.pages.dev/ru/features</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/features"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/features"/></url>
+<url><loc>https://botvideodownloader.pages.dev/ru/guide-is-it-safe</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/guide-is-it-safe"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/guide-is-it-safe"/></url>
+<url><loc>https://botvideodownloader.pages.dev/ru/guide-live-stream</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/guide-live-stream"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/guide-live-stream"/></url>
+<url><loc>https://botvideodownloader.pages.dev/ru/guide-m3u8</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/guide-m3u8"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/guide-m3u8"/></url>
+<url><loc>https://botvideodownloader.pages.dev/ru/guide-mp3</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/guide-mp3"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/guide-mp3"/></url>
+<url><loc>https://botvideodownloader.pages.dev/ru/guide-not-found</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/guide-not-found"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/guide-not-found"/></url>
+<url><loc>https://botvideodownloader.pages.dev/ru/guide-quality</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/guide-quality"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/guide-quality"/></url>
+<url><loc>https://botvideodownloader.pages.dev/ru/guide-stopped</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/guide-stopped"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/guide-stopped"/></url>
+<url><loc>https://botvideodownloader.pages.dev/ru/guide-subtitles</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/guide-subtitles"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/guide-subtitles"/></url>
+<url><loc>https://botvideodownloader.pages.dev/ru/guide-voice-overs</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/guide-voice-overs"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/guide-voice-overs"/></url>
+<url><loc>https://botvideodownloader.pages.dev/ru/guides</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/guides"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/guides"/></url>
+<url><loc>https://botvideodownloader.pages.dev/ru/how-it-works</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/how-it-works"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/how-it-works"/></url>
+<url><loc>https://botvideodownloader.pages.dev/ru/</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/"/></url>
+<url><loc>https://botvideodownloader.pages.dev/ru/whats-new</loc><xhtml:link rel="alternate" hreflang="en" href="https://botvideodownloader.pages.dev/whats-new"/><xhtml:link rel="alternate" hreflang="ru" href="https://botvideodownloader.pages.dev/ru/whats-new"/></url>
 </urlset>

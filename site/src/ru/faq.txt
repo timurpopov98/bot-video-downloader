@@ -1,0 +1,121 @@
+{"title": "Вопросы и ответы | Bot Video Downloader", "description": "Ответы о Bot Video Downloader: на каких сайтах работает, почему не YouTube и DRM, звук, озвучка, субтитры, эфиры, сбои загрузки и приватность."}
+= Questions and&nbsp;answers
+Вопросы и&nbsp;ответы
+= Type a word, or have a look around.
+Введите слово или просто полистайте.
+= Search the questions
+Поиск по вопросам
+= Sound, YouTube, live…
+Звук, YouTube, эфир…
+= Nothing matches. Try another word, or write to us below.
+Ничего не нашлось. Попробуйте другое слово или напишите нам, адрес ниже.
+= Getting started
+Начало
+= How do I save a video?
+Как сохранить видео?
+= Open the page and start the video. Press the extension button, pick a quality and press Download.
+Откройте страницу и запустите видео. Нажмите кнопку расширения, выберите качество и нажмите «Скачать».
+= Which sites does it work on?
+На каких сайтах он работает?
+= Pages that play video as HLS, MPEG-DASH, MP4, WEBM or MOV, and pages with plain audio files. It doesn’t work on YouTube or on DRM-protected films.
+Там, где видео идёт в HLS, MPEG-DASH, MP4, WEBM или MOV, и на страницах с обычными аудиофайлами. На YouTube и с фильмами под защитой DRM не работает.
+= Is it really free?
+Он правда бесплатный?
+= Yes. There’s no account, no paid tier and no companion app to install.
+Да. Нет ни регистрации, ни платной версии, ни дополнительной программы.
+= Do I have to keep the popup open?
+Нужно ли держать окно открытым?
+= No. Once a download has started, you can close it and the work continues. Keep the browser itself open.
+Нет. Когда загрузка началась, окно можно закрыть, работа продолжится. Не закрывайте только сам браузер.
+= Can I download several videos at once?
+Можно скачивать несколько видео сразу?
+= Yes, up to ten. Set the number in settings. “Download all” takes everything in the list.
+Да, до десяти. Число задаётся в настройках. «Скачать всё» берёт всё, что есть в списке.
+= Limits
+Ограничения
+= Why doesn’t it work on YouTube?
+Почему не работает на YouTube?
+= It’s refused on purpose, in the code. If you try, a screen explains why.
+Это сделано намеренно, прямо в коде. Если попробовать, он объяснит почему.
+= Can it save films from paid streaming services?
+Можно сохранить фильм из платного сервиса?
+= Not if they’re protected by DRM such as Widevine or FairPlay, and most are. He refuses and tells you the reason.
+Нельзя, если фильм защищён DRM, например Widevine или FairPlay, а защищены почти все. Он откажет и назовёт причину.
+= What about encrypted HLS?
+А зашифрованный HLS?
+= AES-128 encrypted streams work. That’s ordinary encryption, not DRM.
+Потоки с шифрованием AES-128 работают. Это обычное шифрование, а не DRM.
+= What am I allowed to save?
+Что мне можно сохранять?
+= Your own work, and anything you have the right to keep. The extension is a tool, not permission.
+Свои работы и то, на что у вас есть право. Расширение только инструмент, разрешения оно не даёт.
+= Files
+Файлы
+= What do I get at the end?
+Что я получу в итоге?
+= An ordinary video file in your downloads folder, named after the page’s title. A stream is saved as an MP4.
+Обычный видеофайл в папке загрузок, названный так же, как страница. Поток сохраняется в MP4.
+= Will there be sound?
+Будет ли звук?
+= Yes. If the site sends the sound separately, he joins it to the picture.
+Да. Если сайт отдаёт звук отдельно, он соединит его с картинкой.
+= Can I choose the voice-over?
+Можно выбрать озвучку?
+= Yes, when the video has more than one sound track. Take one, a few, or all of them in a single file. <a href="guide-voice-overs.html">How to choose</a>
+Да, если у видео несколько звуковых дорожек. Возьмите одну, две или все сразу в одном файле. <a href="guide-voice-overs.html">Как выбрать</a>
+= Can I save only the sound?
+Можно сохранить только звук?
+= Yes, as M4A or MP3. <a href="guide-mp3.html">How to do it</a>
+Да, в M4A или MP3. <a href="guide-mp3.html">Как это сделать</a>
+= How do I get subtitles?
+Как получить субтитры?
+= Open the video in the list and tick the languages you want: they go inside the file. The arrow beside a language saves it as a separate SRT or VTT file. <a href="guide-subtitles.html">How to use them</a>
+Откройте видео в списке и отметьте нужные языки: они попадут внутрь файла. Стрелка возле языка сохраняет его отдельным файлом SRT или VTT. <a href="guide-subtitles.html">Как ими пользоваться</a>
+= Can I record a live stream?
+Можно записать прямой эфир?
+= Yes, while it’s running. <a href="guide-live-stream.html">How to record one</a>
+Да, пока он идёт. <a href="guide-live-stream.html">Как записать</a>
+= Trouble
+Если что-то не так
+= There’s no video in the list
+Видео нет в списке
+= Start the video first, then open the extension. If that doesn’t help, <a href="guide-not-found.html">here are six things to try</a>.
+Сначала запустите видео, потом откройте расширение. Если не помогло, <a href="guide-not-found.html">вот шесть способов</a>.
+= The download stopped halfway
+Загрузка остановилась на полпути
+= Many sites use addresses that expire. Reload the page, start the video and press “Try again”. <a href="guide-stopped.html">More about stopped downloads</a>
+На многих сайтах адреса со временем перестают действовать. Обновите страницу, запустите видео и нажмите «Попробовать снова». <a href="guide-stopped.html">Подробнее об остановках</a>
+= It reached the end, but there’s no file
+Дошло до конца, а файла нет
+= The browser couldn’t write it to your disk. Check that the disk isn’t full, then press “Save again”. The video isn’t downloaded a second time.
+Браузер не смог записать его на диск. Проверьте, есть ли место, и нажмите «Сохранить снова». Второй раз видео не качается.
+= It says there isn’t enough space
+Пишет, что не хватает места
+= He checks your disk before a big download. Free some space, or pick a smaller quality.
+Перед большой загрузкой он проверяет диск. Освободите место или выберите качество поменьше.
+= Privacy
+Приватность
+= Do you see what I download?
+Вы видите, что я скачиваю?
+= No. There’s no server and no analytics. The only requests go to the site whose video you’re saving.
+Нет. Ни сервера, ни аналитики. Запросы идут только к сайту, с которого вы сохраняете видео.
+= Why does it need access to all websites?
+Зачем доступ ко всем сайтам?
+= A video can be on any page. He reads a page only to find the playing video and its name. <a href="how-it-works.html">Every permission, explained</a>
+Видео может оказаться на любой странице. Он читает её, только чтобы найти видео и его название. <a href="how-it-works.html">Зачем нужно каждое разрешение</a>
+= How do I delete my data?
+Как удалить свои данные?
+= Clear the history on the downloads screen. Removing the extension deletes everything it stored.
+Очистите историю на экране загрузок. Если удалить расширение, исчезнет всё, что оно хранило.
+= Still stuck?
+Всё ещё не получается?
+= Report a problem
+Сообщить о проблеме
+= Use the button in the extension. It copies a diagnostic text and opens a form. You can read and edit it before you send.
+Нажмите кнопку в расширении. Она скопирует технический текст и откроет форму. Перед отправкой его можно прочитать и поправить.
+= Write an email
+Написать письмо
+= Read a guide
+Почитать статью
+= <a href="guides.html">Nine short ones</a>, from streams to subtitles.
+<a href="guides.html">Девять коротких</a>: от потоков до субтитров.

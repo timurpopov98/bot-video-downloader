@@ -1,0 +1,101 @@
+{"title": "Как это работает | Bot Video Downloader", "description": "Как Bot Video Downloader находит видео, соединяет его части и сохраняет один файл прямо в браузере. С объяснением каждого разрешения."}
+= What happens after you press&nbsp;play
+Что происходит, когда вы нажали «Играть»
+= Five steps, all inside your own browser.
+Пять шагов, и все внутри вашего браузера.
+= You press play
+Вы запускаете видео
+= The page asks its server for the video. He notices that request, and that’s how he finds it.
+Страница просит видео у своего сервера. Он замечает этот запрос и так его находит.
+= He sorts what he sees
+Он разбирает увиденное
+= A page asks for hundreds of things. He puts adverts, previews and loose pieces aside and keeps the video.
+Страница запрашивает сотни разных вещей. Рекламу, заставки и обрывки он откладывает в сторону, а видео оставляет.
+= You choose
+Вы выбираете
+= Press the extension button. You get a list with names, pictures, qualities and sizes.
+Нажмите кнопку расширения. Откроется список с названиями, картинками, качеством и размером.
+= He puts it together
+Он собирает файл
+= The pieces are joined in order, with the sound. It happens in a hidden page, so you can close the popup.
+Части соединяются по порядку вместе со звуком. Это происходит на скрытой странице, поэтому окно можно закрыть.
+= You get a file
+Вы получаете файл
+= It’s saved in your normal downloads folder. The loose pieces are deleted.
+Он лежит в обычной папке загрузок. Отдельные части удаляются.
+= Nothing leaves your&nbsp;computer
+Всё остаётся на вашем компьютере
+= There’s no server in the middle. He works inside your browser and saves straight to your disk.
+Посредника-сервера нет. Он работает в вашем браузере и сохраняет сразу на диск.
+= The site
+Сайт
+= Sends the video to your browser, the way it does when you watch.
+Отдаёт видео вашему браузеру, как при обычном просмотре.
+= Your browser
+Ваш браузер
+= He picks up the pieces here and puts them together.
+Здесь он собирает части и соединяет их.
+= Your disk
+Ваш диск
+= The finished file lands where your downloads always go.
+Готовый файл попадает туда же, куда и все ваши загрузки.
+= Why he asks for each&nbsp;permission
+Зачем нужно каждое разрешение
+= See network requests
+Видеть запросы страниц
+= To notice when a page asks for a video. Requests are read, never recorded anywhere else.
+Чтобы заметить, когда страница просит видео. Он только читает запросы и никуда их не передаёт.
+= Set the Referer header
+Указывать адрес страницы
+= Many sites refuse to send a video without it.
+Без заголовка Referer многие сайты не отдают видео.
+= Downloads
+Загрузки
+= To save the finished file where your browser saves everything.
+Чтобы сохранить готовый файл туда, куда браузер сохраняет всё остальное.
+= Storage
+Хранилище
+= For settings, history, and the pieces of a big video until the file is done.
+Для настроек, истории и частей большого видео, пока файл не готов.
+= A hidden page
+Скрытая страница
+= So he can finish the job with the popup shut.
+Чтобы закончить работу при закрытом окне.
+= All websites
+Все сайты
+= A video can be on any page. He reads a page only to find the playing video and its name.
+Видео может оказаться на любой странице. Он читает её, только чтобы найти видео и его название.
+= host access
+доступ к сайтам
+= Side panel and menu
+Боковая панель и меню
+= To show the same list beside the page, and to add his commands to the right-click menu.
+Чтобы показывать тот же список рядом со страницей и добавить команды в меню правой кнопки.
+= Open files, stay awake
+Открыть файл, не дать уснуть
+= Optional. Chrome asks you first, when you press “Open” or turn the setting on.
+По желанию. Chrome сначала спросит вас, когда вы нажмёте «Открыть» или включите настройку.
+= Say when it’s done
+Сказать, что готово
+= Optional too. Only for the note about a finished or failed download, if you want one.
+Тоже по желанию. Только чтобы сообщить, что загрузка закончилась или не удалась.
+= What he remembers, and for how&nbsp;long
+Что он помнит и&nbsp;как&nbsp;долго
+= Your settings
+Ваши настройки
+= Until you change them or remove the extension.
+Пока вы их не поменяете или не удалите расширение.
+= Download history
+История загрузок
+= Until you clear it. You choose how many entries to keep.
+Пока вы её не очистите. Сколько записей хранить, выбираете вы.
+= Videos found in a tab
+Видео, найденные во вкладке
+= Until you close the tab or restart the browser.
+Пока вы не закроете вкладку или не перезапустите браузер.
+= Pieces of a big video
+Части большого видео
+= Until the file is saved.
+Пока файл не сохранён.
+= All of it stays on your computer. <a href="privacy.html">Read the privacy policy</a>
+Всё это остаётся на вашем компьютере. <a href="privacy.html">Политика конфиденциальности (на английском)</a>
